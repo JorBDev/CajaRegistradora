@@ -14,21 +14,20 @@ public class UsuarioDAO {
     ResultSet rs;
     Conexion cn = new Conexion();
     
-    public Usuario log(String correo, String pass){
+    public Usuario log(String usuario, String pass){
         Usuario u = new Usuario();
-        String sql = "SELECT * FROM usuarios WHERE password = ? AND correo = ? ";
+        String sql = "SELECT * FROM usuario WHERE password = ? AND usuario = ? ";
         try {
             con = cn.getConexion();
             ps = con.prepareStatement(sql);
-            ps.setString(1, correo);
-            ps.setString(2, pass);
+            ps.setString(1, pass);
+            ps.setString(2, usuario);
             rs= ps.executeQuery();
             if (rs.next()) {
                 u.setId(rs.getInt("id"));
-                u.setNombre(rs.getString("nombre"));
+                u.setUsuario(rs.getString("usuario"));
                 u.setCorreo(rs.getString("correo"));
-                u.setPass(rs.getString("pass"));
-                
+                u.setPassword(rs.getString("password"));
             }
         } catch (SQLException e) {
             System.out.println(e.toString());
@@ -41,9 +40,9 @@ public class UsuarioDAO {
         try {
             con = cn.getConexion();
             ps = con.prepareStatement(sql);
-            ps.setString(1, reg.getNombre());
+            ps.setString(1, reg.getUsuario());
             ps.setString(2, reg.getCorreo());
-            ps.setString(3, reg.getPass());
+            ps.setString(3, reg.getPassword());
             ps.execute();
             return true;
         } catch (SQLException e) {
@@ -62,7 +61,7 @@ public class UsuarioDAO {
            while (rs.next()) {               
                Usuario lg = new Usuario();
                lg.setId(rs.getInt("id"));
-               lg.setNombre(rs.getString("nombre"));
+               lg.setUsuario(rs.getString("usuario"));
                lg.setCorreo(rs.getString("correo"));
                Lista.add(lg);
            }

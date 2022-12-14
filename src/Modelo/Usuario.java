@@ -7,18 +7,18 @@ package Modelo;
  */
 public class Usuario {
     private int id;
-    private String nombre;
+    private String usuario;
     private String correo;
-    private String pass;
+    private String password;
 
     public Usuario() {
     }
 
-    public Usuario(int id, String nombre, String correo, String pass) {
+    public Usuario(int id, String usuario, String correo, String password) {
         this.id = id;
-        this.nombre = nombre;
+        this.usuario = usuario;
         this.correo = correo;
-        this.pass = pass;
+        this.password = password;
     }
 
 
@@ -30,12 +30,12 @@ public class Usuario {
         this.id = id;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getUsuario() {
+        return usuario;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
     }
 
     public String getCorreo() {
@@ -46,11 +46,11 @@ public class Usuario {
         this.correo = correo;
     }
 
-    public String getPass() {
-        return pass;
+    public String getPassword() {
+        return password;
     }
 
-    public void setPass(String pass) {
-        this.pass = pass;
+    public void setPassword(String pass) {
+        this.password = pass;
     }
 }

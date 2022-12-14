@@ -81,7 +81,7 @@
                         </TextField>
                      </children>
                   </StackPane>
-                  <CheckBox fx:id="checkViewPassword" mnemonicParsing="false" text="Ver Contraseña" textFill="WHITE">
+                  <CheckBox fx:id="checkViewPassword" disable="true" mnemonicParsing="false" text="Ver Contraseña" textFill="WHITE" visible="false">
                      <opaqueInsets>
                         <Insets right="10.0" top="10.0" />
                      </opaqueInsets>
@@ -97,7 +97,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                      <VBox.margin>
-                        <Insets top="20.0" />
+                        <Insets top="10.0" />
                      </VBox.margin>
                      <font>
                         <Font name="System Bold" size="15.0" />
