@@ -7,6 +7,7 @@ package Modelo;
  */
 public class Usuario {
     private int id;
+    private String nombre;
     private String usuario;
     private String correo;
     private String password;
@@ -14,8 +15,9 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(int id, String usuario, String correo, String password) {
+    public Usuario(int id, String nombre, String usuario, String correo, String password) {
         this.id = id;
+        this.nombre = nombre;
         this.usuario = usuario;
         this.correo = correo;
         this.password = password;
@@ -28,6 +30,14 @@ public class Usuario {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getUsuario() {

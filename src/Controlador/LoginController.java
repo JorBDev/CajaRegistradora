@@ -6,15 +6,21 @@ package Controlador;
 
 import Modelo.Usuario;
 import Modelo.UsuarioDAO;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 import javax.swing.JOptionPane;
 
 /**
@@ -56,16 +62,45 @@ public class LoginController implements Initializable {
             
             lg = login.log(usuario, pass);
             if (lg.getCorreo()!= null && lg.getPassword() != null) {
-                JOptionPane.showMessageDialog(null, "Usuario y contraseña Correcto");
-                System.out.println("id: "+lg.getId());
-                System.out.println("usuario: "+lg.getUsuario());
-                System.out.println("correo: "+lg.getCorreo());
-                System.out.println("password: "+lg.getPassword());
+                abrirVentana("Main", lg);
             }else{
                 JOptionPane.showMessageDialog(null, "Usuario o la Contraseña incorrecta");
             }
         }
         }
+    }
+    public void abrirVentana(String vista,Usuario usuario){
+        try {
+                //Cargamos la otra ventana
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/"+vista+".fxml"));
+
+                Parent root = loader.load();//cargamos el padre
+
+                Scene scene = new Scene(root);
+                Stage stage = new Stage();
+                stage.setScene(scene);
+                stage.show();
+                
+                //con el loader puedemos cargar el controlador de esa vista en este caso ViewPersonaDialogController
+                MainController controlador = loader.getController();
+                controlador.initAttributtes(usuario);
+                
+                //stage.setOnCloseRequest(e -> controlador.closeWindows());
+
+                Stage myStage = (Stage) this.btnIngresar.getScene().getWindow();
+                myStage.close();
+                
+                // Cerrar ventana anterior
+                //Stage old = (Stage) btnIngresar.getScene().getWindow();
+                //old.close();
+
+            } catch (IOException ex) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setHeaderText(null);
+                alert.setTitle("ERROR");
+                alert.setContentText(ex.getMessage());
+                alert.showAndWait();
+            }
     }
     
 }

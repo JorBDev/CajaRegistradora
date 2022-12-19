@@ -25,6 +25,7 @@ public class UsuarioDAO {
             rs= ps.executeQuery();
             if (rs.next()) {
                 u.setId(rs.getInt("id"));
+                u.setNombre(rs.getString("nombre"));
                 u.setUsuario(rs.getString("usuario"));
                 u.setCorreo(rs.getString("correo"));
                 u.setPassword(rs.getString("password"));
@@ -36,7 +37,7 @@ public class UsuarioDAO {
     }
     
     public boolean Registrar(Usuario reg){
-        String sql = "INSERT INTO usuarios (nombre, correo, pass, rol) VALUES (?,?,?,?)";
+        String sql = "INSERT INTO usuario (usuario, correo, password) VALUES (?,?,?)";
         try {
             con = cn.getConexion();
             ps = con.prepareStatement(sql);
@@ -53,7 +54,7 @@ public class UsuarioDAO {
     
     public List ListarUsuarios(){
        List<Usuario> Lista = new ArrayList();
-       String sql = "SELECT * FROM usuarios";
+       String sql = "SELECT * FROM usuario";
        try {
            con = cn.getConexion();
            ps = con.prepareStatement(sql);

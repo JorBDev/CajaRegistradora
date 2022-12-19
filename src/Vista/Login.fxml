@@ -15,18 +15,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #30373e;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.LoginController">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #85b799;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.LoginController">
    <children>
       <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="300.0">
          <children>
-            <Label maxWidth="1.7976931348623157E308" prefHeight="60.0" prefWidth="142.0" text="Tienda" textFill="#1eb4eb">
+            <Label maxWidth="1.7976931348623157E308" prefHeight="60.0" prefWidth="142.0" text="Tienda Nissa" textFill="#d64a2f">
                <font>
                   <Font name="Cooper Black" size="13.0" />
                </font>
                <graphic>
-                  <ImageView fitHeight="40.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="52.0" fitWidth="113.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../images/icons8-cash-register-58.png" />
+                        <Image url="@../imagenes/icono.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -37,7 +37,7 @@
                   <Insets left="15.0" top="10.0" />
                </padding>
             </Label>
-            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Iniciar Sesión" textFill="WHITE">
+            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Iniciar Sesión">
                <VBox.margin>
                   <Insets bottom="10.0" top="10.0" />
                </VBox.margin>
@@ -50,7 +50,7 @@
                   <Insets />
                </VBox.margin>
                <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Usuario" textFill="WHITE">
+                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Usuario">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
@@ -59,7 +59,7 @@
                      <font>
                         <Font size="14.0" />
                      </font></TextField>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Contraseña" textFill="WHITE">
+                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Contraseña">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
@@ -92,7 +92,7 @@
                         <Font size="14.0" />
                      </font>
                   </CheckBox>
-                  <Button fx:id="btnIngresar" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actionEvent" style="-fx-background-color: #1eb4eb; -fx-border-radius: 5px;" text="Ingresar" textFill="WHITE">
+                  <Button fx:id="btnIngresar" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actionEvent" style="-fx-background-color: #d64a2f; -fx-border-radius: 5px;" text="Ingresar">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
@@ -117,7 +117,7 @@
          <children>
             <ImageView fitHeight="301.0" fitWidth="276.0" layoutY="93.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../images/looney-cash-machine.png" />
+                  <Image url="@../imagenes/logoCaja.png" />
                </image>
             </ImageView>
          </children>

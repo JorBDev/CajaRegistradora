@@ -19,7 +19,6 @@ public class Conexion {
         try{
             Class.forName("com.mysql.cj.jdbc.Driver");
             con = (Connection) DriverManager.getConnection(this.url, this.user, this.password);
-            JOptionPane.showMessageDialog(null, "conectado");
         }catch (ClassNotFoundException |SQLException ex){
             System.err.println(ex);
             JOptionPane.showMessageDialog(null, "error");
