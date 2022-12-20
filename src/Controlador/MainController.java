@@ -14,11 +14,15 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -37,11 +41,14 @@ public class MainController implements Initializable {
     private Button btnVentasHoy;
     @FXML
     private StackPane contenedor;
+
     @FXML
     private Label txtNombre;
+    public String getTxtNombre() {
+        return txtNombre.getText();
+    }
     
     private AnchorPane vistaInventario;
-    public String prueba = "prueba exitosa";
 
     /**
      * Initializes the controller class.
@@ -63,6 +70,29 @@ public class MainController implements Initializable {
 
     @FXML
     private void cerrarSesion(ActionEvent event) {
+        try {
+            //Cargamos la otra ventana
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/Login.fxml"));
+            
+            Parent root = loader.load();//cargamos el padre
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            //stage.initModality(Modality.APPLICATION_MODAL);//al abrilo no dejara volver a la ventana anterior sin antes cerralo
+            stage.setScene(scene);
+            //stage.showAndWait();
+            stage.show();
+            
+            Stage myStage = (Stage) this.btnCerrarSesion.getScene().getWindow();
+            myStage.close();
+            
+            
+        } catch (IOException ex) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText(null);
+            alert.setTitle("ERROR");
+            alert.setContentText(ex.getMessage());
+            alert.showAndWait();
+        }
     }
 
     @FXML

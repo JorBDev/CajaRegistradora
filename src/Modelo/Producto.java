@@ -6,6 +6,8 @@ public class Producto {
     private String nombre, referencia;
     private float precio;
     private int cantidad;
+    // Atributos adicionales o auxiliares
+    private float precioTotal;
 
     public int getId() {
         return id;
@@ -45,5 +47,14 @@ public class Producto {
 
     public void setCantidad(int cantidad) {
         this.cantidad = cantidad;
+    }
+    
+    // Metodos Adicionales para los atributos adicionales
+    public float getPrecioTotal() {
+        return precioTotal;
+    }
+
+    public void setPrecioTotal(float precioTotal) {
+        this.precioTotal = precioTotal;
     }
 }

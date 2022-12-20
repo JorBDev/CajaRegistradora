@@ -106,6 +106,36 @@ public class ProductoDAO extends Conexion{
         }
     } //------------ FIN BUSCAR 
     
+    // =========== METODO BUSCAR POR NOMBRE
+    public List buscarNombre (String nombre){
+        List<Producto> lista = new ArrayList();
+        PreparedStatement ps = null;
+        Connection con = getConexion();
+        ResultSet rs = null;
+        String sql = "select * from producto where nombre like ? ";
+        
+        try{
+            ps = con.prepareStatement(sql);
+            ps.setString(1, "%"+nombre+"%");
+            
+            rs = ps.executeQuery();
+            while (rs.next()) {               
+               Producto p = new Producto();
+               p.setId(rs.getInt("id"));
+               p.setNombre(rs.getString("nombre"));
+               p.setReferencia(rs.getString("referencia"));
+               p.setPrecio(rs.getFloat("precio"));
+               p.setCantidad(rs.getInt("cantidad"));
+               lista.add(p);
+            }
+            con.close();
+            return lista;
+        }catch(SQLException e){
+            System.err.println(e);
+            return null;
+        }
+    } //------------ FIN BUSCAR POR NOMBRE
+    
     // =========== METODO PARA LISTAR LOS PRODUCTOS
     public List ListarProductos(){
        List<Producto> Lista = new ArrayList();

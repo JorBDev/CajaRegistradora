@@ -20,6 +20,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import javax.swing.JOptionPane;
 
@@ -56,17 +58,7 @@ public class LoginController implements Initializable {
     private void actionEvent(ActionEvent e) {
         Object evt = e.getSource();
         if(btnIngresar.equals(evt)){
-            String usuario = txtUser.getText();
-        String pass = String.valueOf(txtPassword.getText());
-        if (!"".equals(usuario) || !"".equals(pass)) {
-            
-            lg = login.log(usuario, pass);
-            if (lg.getCorreo()!= null && lg.getPassword() != null) {
-                abrirVentana("Main", lg);
-            }else{
-                JOptionPane.showMessageDialog(null, "Usuario o la Contraseña incorrecta");
-            }
-        }
+            iniciarSesion();
         }
     }
     public void abrirVentana(String vista,Usuario usuario){
@@ -101,6 +93,29 @@ public class LoginController implements Initializable {
                 alert.setContentText(ex.getMessage());
                 alert.showAndWait();
             }
+    }
+
+    @FXML
+    private void passwordEnter(KeyEvent event) {
+        if(event.getCode() == KeyCode.ENTER){
+            String password = txtPassword.getText();
+            if(password.length() > 0) {
+                iniciarSesion();
+            }
+        }
+    }
+    
+    private void iniciarSesion(){
+        String usuario = txtUser.getText();
+        String pass = String.valueOf(txtPassword.getText());
+        if (!"".equals(usuario) || !"".equals(pass)) {
+            lg = login.log(usuario, pass);
+            if (lg.getCorreo()!= null && lg.getPassword() != null) {
+                abrirVentana("Main", lg);
+            }else{
+                JOptionPane.showMessageDialog(null, "Usuario o Contraseña incorrecta");
+            }
+        }
     }
     
 }

@@ -69,7 +69,7 @@
                   </Label>
                   <StackPane>
                      <children>
-                        <PasswordField fx:id="txtPassword" prefHeight="30.0" promptText="Ej. 123">
+                        <PasswordField fx:id="txtPassword" onKeyPressed="#passwordEnter" prefHeight="30.0" promptText="Ej. 123">
                            <font>
                               <Font size="14.0" />
                            </font>

@@ -18,7 +18,7 @@ public class CajaRegistradora extends Application {
     
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/Vista/Login.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/Vista/NuevaVenta.fxml"));
         
         
         Scene scene = new Scene(root);

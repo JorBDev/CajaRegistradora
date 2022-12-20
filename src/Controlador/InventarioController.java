@@ -97,9 +97,6 @@ public class InventarioController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-       
-        MainController prueba = new MainController();
-        System.out.println("prueba: "+ prueba.prueba);
         // Inicializamos la tabla
         this.inicializarTablaProductos();
         
