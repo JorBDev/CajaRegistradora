@@ -1,5 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #a9ccb7;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.VentasHoyController" />
+<AnchorPane id="AnchorPane" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #a9ccb7;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.VentasHoyController">
+   <children>
+      <SplitPane dividerPositions="0.9933628318584071" orientation="VERTICAL" prefHeight="454.0" prefWidth="639.0">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+               <children>
+                  <TableView fx:id="tablaVentas" prefHeight="454.0" prefWidth="639.0">
+                    <columns>
+                      <TableColumn fx:id="columnaCliente" prefWidth="209.0" text="Cliente" />
+                      <TableColumn fx:id="columnaVendedor" prefWidth="252.0" text="Vendedor" />
+                        <TableColumn fx:id="columnaTotal" prefWidth="163.0" text="Total" />
+                    </columns>
+                  </TableView>
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+               <children>
+                  <TableView fx:id="tablaDetallesVenta" layoutX="-1.0" layoutY="51.0" prefHeight="395.0" prefWidth="639.0">
+                    <columns>
+                      <TableColumn fx:id="columnaProducto" prefWidth="233.0" text="Producto" />
+                      <TableColumn fx:id="columnaPrecio" prefWidth="153.0" text="Precio" />
+                        <TableColumn fx:id="columnaCantidad" text="Cantidad" />
+                        <TableColumn fx:id="columnaPrecioTotal" prefWidth="172.0" text="Precio Total" />
+                    </columns>
+                  </TableView>
+                  <Label layoutX="200.0" layoutY="8.0" text="DETALLES DE LA VENTA">
+                     <font>
+                        <Font name="System Bold" size="21.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+      <Label layoutX="657.0" layoutY="410.0" text="Total Día:">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <DatePicker fx:id="fecha" layoutX="657.0" layoutY="118.0" onAction="#fecha" prefHeight="25.0" prefWidth="194.0" />
+      <Label fx:id="labelTotalDia" layoutX="768.0" layoutY="412.0" text="0">
+         <font>
+            <Font name="System Bold" size="17.0" />
+         </font>
+      </Label>
+      <Label layoutX="722.0" layoutY="21.0" text="VENTAS">
+         <font>
+            <Font name="System Bold" size="21.0" />
+         </font>
+      </Label>
+      <Label layoutX="657.0" layoutY="78.0" text="Fecha">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="758.0" layoutY="412.0" text="\$">
+         <font>
+            <Font name="System Bold" size="17.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

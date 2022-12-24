@@ -99,7 +99,7 @@
                         <Font name="System Bold" size="18.0" />
                      </font>
                   </Label>
-                  <Label fx:id="labelTotalPagar" layoutX="763.0" layoutY="395.0" text="0">
+                  <Label fx:id="labelTotalPagar" layoutX="768.0" layoutY="395.0" text="0">
                      <font>
                         <Font name="System Bold" size="17.0" />
                      </font>
@@ -122,6 +122,11 @@
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </TextField>
+                  <Label layoutX="758.0" layoutY="395.0" text="\$">
+                     <font>
+                        <Font name="System Bold" size="17.0" />
+                     </font>
+                  </Label>
                </children>
             </AnchorPane>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="879.0">

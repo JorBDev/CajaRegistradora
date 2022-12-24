@@ -11,6 +11,9 @@ public class Detalle {
     private int cantidad;
     private float precio_total;
     private int id_venta;
+    // Atributos adicionales
+    private String nombre;
+    private float precio;
 
     public Detalle() {
     }
@@ -70,7 +73,22 @@ public class Detalle {
         this.id_venta = id_venta;
     }
     
-    
-    
+    // Metodos Adicionales
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public float getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(float precio) {
+        this.precio = precio;
+    }
     
 }

@@ -18,11 +18,12 @@ public class CajaRegistradora extends Application {
     
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/Vista/NuevaVenta.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/Vista/Login.fxml"));
         
         
         Scene scene = new Scene(root);
-
+        
+        stage.setResizable(false);
         stage.setTitle("Iniciar Sesión");
         stage.setScene(scene);
         stage.show();

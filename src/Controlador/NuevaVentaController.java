@@ -7,6 +7,7 @@ package Controlador;
 import Modelo.Detalle;
 import Modelo.Producto;
 import Modelo.ProductoDAO;
+import Modelo.Usuario;
 import Modelo.Venta;
 import Modelo.VentaDAO;
 import java.net.URL;
@@ -94,6 +95,11 @@ public class NuevaVentaController implements Initializable {
     
     private ObservableList<Producto> productosFactura;
     private Producto p;
+    private Usuario usuario;
+    
+    public void setUsuario(Usuario usuario){
+        this.usuario = usuario;
+    }
 
     /**
      * Initializes the controller class.
@@ -104,7 +110,7 @@ public class NuevaVentaController implements Initializable {
         productosFactura = FXCollections.observableArrayList();
         tablaFactura.setItems(productosFactura);
         
-         // Seleccionar las tuplas de la tabla de las personas
+        // Seleccionar las tuplas de la tabla de las personas
         final ObservableList<Producto> tablaPersonaSel = tablaFactura.getSelectionModel().getSelectedItems();
         tablaPersonaSel.addListener(selectorTablaFactura);
     }    
@@ -270,7 +276,7 @@ public class NuevaVentaController implements Initializable {
         for(Producto pro: productosFactura){
             totalPagar += pro.getPrecioTotal();
         }
-        labelTotalPagar.setText(totalPagar+"");
+        labelTotalPagar.setText(""+totalPagar);
     }
 
     @FXML
@@ -334,10 +340,13 @@ public class NuevaVentaController implements Initializable {
     }
     
     private void crearFactura(){
-        System.out.println(productosFactura.size());
-        
+        registrarVenta();
+        registrarDetalle();
+        actualizarCantidad();
+        limpiarTablaFactura();
+        limpiarTodosLosCampos();
     }
-    private void RegistrarVenta() {
+    private void registrarVenta() {
         VentaDAO vDao = new VentaDAO();
         Venta v = new Venta();
         
@@ -349,14 +358,14 @@ public class NuevaVentaController implements Initializable {
             cliente = txtNombreCliente.getText();
         
         v.setCliente(cliente);
-        v.setVendedor(new MainController().getTxtNombre());
-        v.setTotal(Integer.parseInt(labelTotalPagar.getText()));
+        v.setVendedor(usuario.getNombre());
+        v.setTotal(Float.parseFloat(labelTotalPagar.getText()));
         v.setFecha(fecha);
         vDao.registrarVenta(v);
         
     }
 
-    private void RegistrarDetalle() {
+    private void registrarDetalle() {
         VentaDAO vDao = new VentaDAO();
         int id = vDao.idUltimaVenta();
         Detalle detalleVenta = new Detalle();
@@ -368,11 +377,19 @@ public class NuevaVentaController implements Initializable {
             vDao.registrarDetalle(detalleVenta);
 
         }
+        
+        String cliente = "Cliente Ocasional";
+        if(!txtNombreCliente.getText().equals(""))
+            cliente = txtNombreCliente.getText();
+        String vendedor = usuario.getNombre();
+        String totalPagar = labelTotalPagar.getText();
+        
+        vDao.imprimir(cliente, vendedor, totalPagar, productosFactura);
         //int cliente = Integer.parseInt(txtIdCV.getText());
         //vdao.pdfV(id, cliente, Totalpagar, LabelVendedor.getText());
     }
     
-    private void ActualizarCantidad() {
+    private void actualizarCantidad() {
         VentaDAO vDao = new VentaDAO();
         ProductoDAO pDao = new ProductoDAO();
         for (Producto pro: productosFactura) {
@@ -380,8 +397,7 @@ public class NuevaVentaController implements Initializable {
             int cantidad = pro.getCantidad();
             pro = pDao.buscar(pro.getReferencia());
             int cantidadActual = pro.getCantidad() - cantidad;
-            vDao.actualizarCantidad(cantidadActual, id);
-
+            vDao.actualizarCantidad(id, cantidadActual);
         }
     }
     
@@ -391,6 +407,7 @@ public class NuevaVentaController implements Initializable {
     
     private void limpiarTodosLosCampos(){
         limpiarFormulario();
+        txtReferencia.setText("");
         txtNombreCliente.setText("");
         txtTotalCancelado.setText("");
         labelTotalPagar.setText("0");

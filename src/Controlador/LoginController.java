@@ -61,7 +61,7 @@ public class LoginController implements Initializable {
             iniciarSesion();
         }
     }
-    public void abrirVentana(String vista,Usuario usuario){
+    private void abrirVentana(String vista,Usuario usuario){
         try {
                 //Cargamos la otra ventana
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/"+vista+".fxml"));
@@ -70,10 +70,11 @@ public class LoginController implements Initializable {
 
                 Scene scene = new Scene(root);
                 Stage stage = new Stage();
+                stage.setResizable(false);
                 stage.setScene(scene);
                 stage.show();
                 
-                //con el loader puedemos cargar el controlador de esa vista en este caso ViewPersonaDialogController
+                //con el loader puedemos cargar el controlador de esa vista
                 MainController controlador = loader.getController();
                 controlador.initAttributtes(usuario);
                 
@@ -110,7 +111,7 @@ public class LoginController implements Initializable {
         String pass = String.valueOf(txtPassword.getText());
         if (!"".equals(usuario) || !"".equals(pass)) {
             lg = login.log(usuario, pass);
-            if (lg.getCorreo()!= null && lg.getPassword() != null) {
+            if (lg.getUsuario()!= null && lg.getPassword() != null) {
                 abrirVentana("Main", lg);
             }else{
                 JOptionPane.showMessageDialog(null, "Usuario o Contraseña incorrecta");

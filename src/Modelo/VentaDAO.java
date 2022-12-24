@@ -2,11 +2,14 @@
 package Modelo;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.JTextArea;
 
 /**
  *
@@ -95,18 +98,42 @@ public class VentaDAO extends Conexion{
         }
     }
     
-    public List listarventas(){
-       List<Venta> ListaVenta = new ArrayList();
-       String sql = "SELECT c.id AS id_cli, c.nombre, v.* FROM clientes c INNER JOIN venta v ON c.id = v.cliente";
+    public List listarDetallesVenta(int idVenta){
+       List<Detalle> listaDetalle = new ArrayList();
+       String sql = "SELECT  nombre, p.precio, d.cantidad, precio_total FROM detalle d INNER JOIN producto p on d.id_producto = p.id WHERE id_venta = ?";
        try {
            con = cn.getConexion();
            ps = con.prepareStatement(sql);
+           ps.setInt(1,idVenta);
+           rs = ps.executeQuery();
+           while (rs.next()) {               
+               Detalle d = new Detalle();
+               d.setNombre(rs.getString("nombre"));
+               d.setPrecio(rs.getFloat("precio"));
+               d.setCantidad(rs.getInt("cantidad"));
+               d.setPrecioTotal(rs.getFloat("precio_total"));
+               listaDetalle.add(d);
+           }
+       } catch (SQLException e) {
+           System.out.println(e.toString());
+       }
+       return listaDetalle;
+    }
+    
+    public List listarventas(Date fecha){
+       List<Venta> ListaVenta = new ArrayList();
+       String sql = "SELECT * FROM venta WHERE fecha = ?";
+       try {
+           con = cn.getConexion();
+           ps = con.prepareStatement(sql);
+           ps.setDate(1, fecha);
            rs = ps.executeQuery();
            while (rs.next()) {               
                Venta vent = new Venta();
                vent.setId(rs.getInt("id"));
-               vent.setCliente(rs.getString("nombre"));
+               vent.setCliente(rs.getString("cliente"));
                vent.setVendedor(rs.getString("vendedor"));
+               vent.setFecha(fecha);
                vent.setTotal(rs.getFloat("total"));
                ListaVenta.add(vent);
            }
@@ -115,6 +142,7 @@ public class VentaDAO extends Conexion{
        }
        return ListaVenta;
    }
+    
     public Venta buscarVenta(int id){
         Venta cl = new Venta();
         String sql = "SELECT * FROM venta WHERE id = ?";
@@ -136,24 +164,25 @@ public class VentaDAO extends Conexion{
         return cl;
     }
     
-    public static void main(String[] args) {
-        VentaDAO prueba = new VentaDAO();
+    public void imprimir(String cliente, String vendedor, String totalPagar, List<Producto> productosFactura) {
         java.util.Date d = new java.util.Date();
         java.sql.Date fecha = new java.sql.Date(d.getTime());
-        Venta venta = new Venta("Jhon", "Jorge", 3000, fecha);
-        //prueba.registrarVenta(venta); exito
-        //System.out.println(prueba.idUltimaVenta()); exito
-        Detalle detalle = new Detalle(1, 3, 4000, 3);
-        //prueba.registrarDetalle(detalle); exito
-        //prueba.actualizarCantidad(1, 100); exito
-        //venta = prueba.buscarVenta(1); exito
-        System.out.println("id: "+venta.getId());
-        System.out.println("cliente: "+venta.getCliente());
-        System.out.println("vendedor: "+venta.getVendedor());
-        System.out.println("total: "+venta.getTotal());
-        System.out.println("fecha: "+venta.getFecha());
-
+        String descripcion = "\n\n";  
+        descripcion += "\tTIENDA NISSA | NIT: 73007676\t\n";
+        descripcion += "\tCALLE: CR32-71\n";
+        descripcion += "\tTELEFONO: 3235858142\n";
+        descripcion += "\tWHATSAPP: 3001533927\n";
+        descripcion += "\tFECHA: "+fecha+"\n";
+        descripcion += "--------------------------------------------------------------------------------\n";
+        descripcion += "UNIDAD \tDESCRIPCION  \tVALOR\n";
+        for(Producto p: productosFactura){
+            descripcion += p.getCantidad()+"\t"+p.getNombre()+"  \t\t"+p.getPrecio()+"\n";
+        }
+        descripcion += "--------------------------------------------------------------------------------\n";
+        descripcion += "\t\t\tTotal: "+totalPagar+"\n";
+        descripcion += "Cliente: "+cliente+"\n";
+        descripcion += "Vendedor: "+vendedor+"\n";
+        
+        JOptionPane.showMessageDialog(null, new JTextArea(descripcion),"Factura", JOptionPane.PLAIN_MESSAGE);
     }
-    
-
 }

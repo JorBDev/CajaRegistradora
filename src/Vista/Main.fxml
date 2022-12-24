@@ -12,9 +12,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="590.0" prefWidth="1134.0" style="-fx-background-color: #85b799;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.MainController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="590.0" prefWidth="1115.0" style="-fx-background-color: #85b799;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.MainController">
    <top>
-      <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" prefHeight="93.0" prefWidth="1070.0" spacing="150.0" style="-fx-background-color: #85b799;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" prefHeight="93.0" prefWidth="1070.0" spacing="147.0" style="-fx-background-color: #85b799;" BorderPane.alignment="CENTER">
          <children>
             <Label alignment="CENTER" textFill="#d64a2f">
                <graphic>
@@ -101,7 +101,7 @@
       </VBox>
    </left>
    <center>
-      <StackPane fx:id="contenedor" prefHeight="451.0" prefWidth="885.0" style="-fx-background-color: #a9ccb7;" BorderPane.alignment="CENTER" />
+      <StackPane fx:id="contenedor" prefHeight="451.0" prefWidth="881.0" style="-fx-background-color: #a9ccb7;" BorderPane.alignment="CENTER" />
    </center>
    <padding>
       <Insets bottom="30.0" right="30.0" />

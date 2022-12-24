@@ -7,11 +7,14 @@
             <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Modelo/VentaDAO.java</file>
             <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Modelo/UsuarioDAO.java</file>
             <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/cajaregistradora/CajaRegistradora.java</file>
+            <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Controlador/LoginController.java</file>
             <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Modelo/Producto.java</file>
+            <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Controlador/VentasHoyController.java</file>
             <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Modelo/ProductoDAO.java</file>
             <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Controlador/NuevaVentaController.java</file>
-            <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Controlador/InventarioController.java</file>
+            <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Modelo/Detalle.java</file>
             <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Modelo/Venta.java</file>
+            <file>file:/C:/Users/jorge/OneDrive/Documentos/NetBeansProjects/CajaRegistradora/src/Controlador/InventarioController.java</file>
         </group>
     </open-files>
 </project-private>

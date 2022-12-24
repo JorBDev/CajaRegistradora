@@ -21,7 +21,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
@@ -44,28 +43,59 @@ public class MainController implements Initializable {
 
     @FXML
     private Label txtNombre;
-    public String getTxtNombre() {
-        return txtNombre.getText();
-    }
     
-    private AnchorPane vistaInventario;
+    private AnchorPane vistaNuevaVenta;
+    private Usuario usuario;
 
     /**
      * Initializes the controller class.
      */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
+    void initAttributtes(Usuario usuario) {
+        // paso 3
+        this.txtNombre.setText(usuario.getNombre());
+        this.usuario = usuario;
+        
         try {
-            vistaInventario = loadForm("/Vista/Inventario.fxml");   
-            contenedor.getChildren().addAll(vistaInventario);
-            vistaInventario.setVisible(true);
+            vistaNuevaVenta = loadFormNuevaVenta("NuevaVenta", usuario );
+            contenedor.getChildren().add(vistaNuevaVenta);
+            vistaNuevaVenta.setVisible(true);
         } catch (IOException ex) {
             Logger.getLogger(MainController.class.getName()).log(Level.SEVERE, null, ex);
         }
-    }    
+    }
     
-    private AnchorPane loadForm(String url) throws IOException{    
-        return (AnchorPane) FXMLLoader.load(getClass().getResource(url));    
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // paso 1
+        
+    }    
+    //paso 2 interfaz
+    
+    private AnchorPane loadFormNuevaVenta(String vista, Usuario usuario) throws IOException{
+        
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/"+vista+".fxml"));
+        AnchorPane anchorPane = (AnchorPane) loader.load();
+        
+        NuevaVentaController controlador = loader.getController();
+        controlador.setUsuario(usuario);
+        
+        return anchorPane;
+    }
+    
+    private AnchorPane loadFormVentasHoy(String vista, Usuario usuario) throws IOException{
+        
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/"+vista+".fxml"));
+        AnchorPane anchorPane = (AnchorPane) loader.load();
+        
+        VentasHoyController controlador = loader.getController();
+        controlador.setUsuario(usuario);
+        
+        
+        return anchorPane;
+    }
+    
+    private AnchorPane loadForm(String vista) throws IOException{
+        return (AnchorPane) FXMLLoader.load(getClass().getResource("/Vista/"+vista+".fxml"));
     }
 
     @FXML
@@ -78,6 +108,8 @@ public class MainController implements Initializable {
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             //stage.initModality(Modality.APPLICATION_MODAL);//al abrilo no dejara volver a la ventana anterior sin antes cerralo
+            stage.setResizable(false);
+            stage.setTitle("Iniciar Sesión");
             stage.setScene(scene);
             //stage.showAndWait();
             stage.show();
@@ -96,21 +128,28 @@ public class MainController implements Initializable {
     }
 
     @FXML
-    private void actionEvent(ActionEvent event) {
+    private void actionEvent(ActionEvent event) throws IOException {
         Object evt = event.getSource();
         
-        if(evt.equals(btnNuevaVenta)){
-            
+        if(evt.equals(btnNuevaVenta)){ 
+            if(contenedor.getChildren().size() > 1)
+                contenedor.getChildren().remove(1); // Revemos VentasHoy o Inventario
+            vistaNuevaVenta.setVisible(true);
         }else if(evt.equals(btnInventario)){
+            if(contenedor.getChildren().size() > 1)
+                contenedor.getChildren().remove(1); // Removemos VentasHoy
+            AnchorPane vistaInventario = loadForm("Inventario");
+            contenedor.getChildren().add(vistaInventario);
+            vistaInventario.setVisible(true);
+            vistaNuevaVenta.setVisible(false);
             
         }else if(evt.equals(btnVentasHoy)){
-            
+            if(contenedor.getChildren().size() > 1)
+                contenedor.getChildren().remove(1);// Removemos Inventario
+            AnchorPane vistaVentasHoy = loadForm("VentasHoy");
+            contenedor.getChildren().add(vistaVentasHoy);
+            vistaVentasHoy.setVisible(true);
+            vistaNuevaVenta.setVisible(false);
         }
     }
-
-    void initAttributtes(Usuario usuario) {
-        this.txtNombre.setText(usuario.getNombre());
-    }
-    
-    
 }
