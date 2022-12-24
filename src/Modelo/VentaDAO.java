@@ -164,7 +164,7 @@ public class VentaDAO extends Conexion{
         return cl;
     }
     
-    public void imprimir(String cliente, String vendedor, String totalPagar, List<Producto> productosFactura) {
+    public void imprimir(String cliente, String vendedor, Float totalPagar, Float totalCancelado, List<Producto> productosFactura) {
         java.util.Date d = new java.util.Date();
         java.sql.Date fecha = new java.sql.Date(d.getTime());
         String descripcion = "\n\n";  
@@ -173,13 +173,14 @@ public class VentaDAO extends Conexion{
         descripcion += "\tTELEFONO: 3235858142\n";
         descripcion += "\tWHATSAPP: 3001533927\n";
         descripcion += "\tFECHA: "+fecha+"\n";
-        descripcion += "--------------------------------------------------------------------------------\n";
+        descripcion += "--------------------------------------------------------------------------------------\n";
         descripcion += "UNIDAD \tDESCRIPCION  \tVALOR\n";
         for(Producto p: productosFactura){
             descripcion += p.getCantidad()+"\t"+p.getNombre()+"  \t\t"+p.getPrecio()+"\n";
         }
-        descripcion += "--------------------------------------------------------------------------------\n";
+        descripcion += "--------------------------------------------------------------------------------------\n";
         descripcion += "\t\t\tTotal: "+totalPagar+"\n";
+        descripcion += "Cancelado: "+totalCancelado+"\tDevulto: "+(totalCancelado - totalPagar)+"\n\n";
         descripcion += "Cliente: "+cliente+"\n";
         descripcion += "Vendedor: "+vendedor+"\n";
         

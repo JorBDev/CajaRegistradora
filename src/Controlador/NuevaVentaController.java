@@ -11,9 +11,6 @@ import Modelo.Usuario;
 import Modelo.Venta;
 import Modelo.VentaDAO;
 import java.net.URL;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
@@ -24,7 +21,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -136,7 +132,6 @@ public class NuevaVentaController implements Initializable {
         txtDescripcion.setText(p.getNombre());
         txtCantidad.setText(p.getCantidad()+"");
         txtPrecio.setText(p.getPrecio()+"");
-        System.out.println("paso 1");
     }
     
     /**
@@ -166,7 +161,6 @@ public class NuevaVentaController implements Initializable {
     }
     
     private void buscarProductoReferencia() {
-        System.out.println("Buscando producto");
         String referencia = txtReferencia.getText();
         if(!referencia.equals("")){
             p = new ProductoDAO().buscar(referencia);
@@ -304,7 +298,6 @@ public class NuevaVentaController implements Initializable {
     }
     
     private void buscarProductoNombre(){
-        System.out.println("Buscando producto");
         String nombre = txtBuscarProducto.getText();
         if(!nombre.equals("")){
             ObservableList<Producto> productos = FXCollections.observableArrayList(new ProductoDAO().buscarNombre(txtBuscarProducto.getText()));
@@ -340,8 +333,27 @@ public class NuevaVentaController implements Initializable {
     }
     
     private void crearFactura(){
+        if(productosFactura.size() == 0) {
+            JOptionPane.showMessageDialog(null, "No Hay Productos Agregados");
+            return;
+        }
+        Float totalCancelado = null;
+        if(txtTotalCancelado.getText().equals("")){
+            JOptionPane.showMessageDialog(null, "El Campo Total Cancelado no Puede ir Vacío");
+            return;
+        }else{
+            totalCancelado = Float.valueOf(txtTotalCancelado.getText());
+            Float totalPagar = Float.valueOf(labelTotalPagar.getText());
+            
+            if(totalCancelado < totalPagar){
+                JOptionPane.showMessageDialog(null, "El Total a Cancelar no Puede Ser Menor al Total a Pagar");
+                return;
+            }else {
+                JOptionPane.showMessageDialog(null, "El Devuelto es: "+(totalCancelado - totalPagar));
+            }
+        }
         registrarVenta();
-        registrarDetalle();
+        registrarDetalle(totalCancelado);
         actualizarCantidad();
         limpiarTablaFactura();
         limpiarTodosLosCampos();
@@ -365,7 +377,7 @@ public class NuevaVentaController implements Initializable {
         
     }
 
-    private void registrarDetalle() {
+    private void registrarDetalle(Float cancelado) {
         VentaDAO vDao = new VentaDAO();
         int id = vDao.idUltimaVenta();
         Detalle detalleVenta = new Detalle();
@@ -382,9 +394,9 @@ public class NuevaVentaController implements Initializable {
         if(!txtNombreCliente.getText().equals(""))
             cliente = txtNombreCliente.getText();
         String vendedor = usuario.getNombre();
-        String totalPagar = labelTotalPagar.getText();
+        Float totalPagar = Float.valueOf(labelTotalPagar.getText());
         
-        vDao.imprimir(cliente, vendedor, totalPagar, productosFactura);
+        vDao.imprimir(cliente, vendedor, totalPagar,cancelado, productosFactura);
         //int cliente = Integer.parseInt(txtIdCV.getText());
         //vdao.pdfV(id, cliente, Totalpagar, LabelVendedor.getText());
     }
