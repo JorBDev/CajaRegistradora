@@ -39,6 +39,8 @@ public class MainController implements Initializable {
     @FXML
     private Button btnVentasHoy;
     @FXML
+    private Button btnClientes;
+    @FXML
     private StackPane contenedor;
 
     @FXML
@@ -56,7 +58,7 @@ public class MainController implements Initializable {
         this.usuario = usuario;
         
         try {
-            vistaNuevaVenta = loadFormNuevaVenta("NuevaVenta", usuario );
+            vistaNuevaVenta = loadFormNuevaVentaCliente("NuevaVentaCliente", usuario );
             contenedor.getChildren().add(vistaNuevaVenta);
             vistaNuevaVenta.setVisible(true);
         } catch (IOException ex) {
@@ -69,14 +71,14 @@ public class MainController implements Initializable {
         // paso 1
         
     }    
-    //paso 2 interfaz
     
-    private AnchorPane loadFormNuevaVenta(String vista, Usuario usuario) throws IOException{
+    //paso 2 interfaz
+    private AnchorPane loadFormNuevaVentaCliente(String vista, Usuario usuario) throws IOException{
         
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/"+vista+".fxml"));
         AnchorPane anchorPane = (AnchorPane) loader.load();
         
-        NuevaVentaController controlador = loader.getController();
+        NuevaVentaClienteController controlador = loader.getController();
         controlador.setUsuario(usuario);
         
         return anchorPane;
@@ -130,14 +132,15 @@ public class MainController implements Initializable {
     @FXML
     private void actionEvent(ActionEvent event) throws IOException {
         Object evt = event.getSource();
+        System.out.println(contenedor.getChildren().size());
         
         if(evt.equals(btnNuevaVenta)){ 
             if(contenedor.getChildren().size() > 1)
-                contenedor.getChildren().remove(1); // Revemos VentasHoy o Inventario
-            vistaNuevaVenta.setVisible(true);
+                contenedor.getChildren().remove(1); // Revemos Inventario o Clientes
+            vistaNuevaVenta.setVisible(true);// mostramos la vista nuevaVenta
         }else if(evt.equals(btnInventario)){
             if(contenedor.getChildren().size() > 1)
-                contenedor.getChildren().remove(1); // Removemos VentasHoy
+                contenedor.getChildren().remove(1); // Removemos VentasHoy o Clientes
             AnchorPane vistaInventario = loadForm("Inventario");
             contenedor.getChildren().add(vistaInventario);
             vistaInventario.setVisible(true);
@@ -145,10 +148,17 @@ public class MainController implements Initializable {
             
         }else if(evt.equals(btnVentasHoy)){
             if(contenedor.getChildren().size() > 1)
-                contenedor.getChildren().remove(1);// Removemos Inventario
+                contenedor.getChildren().remove(1);// Removemos Inventario o Clientes
             AnchorPane vistaVentasHoy = loadForm("VentasHoy");
             contenedor.getChildren().add(vistaVentasHoy);
             vistaVentasHoy.setVisible(true);
+            vistaNuevaVenta.setVisible(false);
+        }else if(evt.equals(btnClientes)){
+            if(contenedor.getChildren().size() > 1)
+                contenedor.getChildren().remove(1);// Removemos Inventario o VentasHoy
+            AnchorPane vistaClientes = loadForm("Clientes");
+            contenedor.getChildren().add(vistaClientes);
+            vistaClientes.setVisible(true);
             vistaNuevaVenta.setVisible(false);
         }
     }

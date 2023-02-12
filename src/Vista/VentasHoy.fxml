@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #a9ccb7;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.VentasHoyController">
+<AnchorPane id="AnchorPane" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.VentasHoyController">
    <children>
       <SplitPane dividerPositions="0.9933628318584071" orientation="VERTICAL" prefHeight="454.0" prefWidth="639.0">
         <items>

@@ -26,7 +26,7 @@
           <RowConstraints minHeight="10.0" prefHeight="454.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <TableView fx:id="tablaProductos" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #a9ccb7;">
+            <TableView fx:id="tablaProductos" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: ##f4f4f4;">
               <columns>
                 <TableColumn fx:id="columnaNombre" prefWidth="180.0" text="Nombre" />
                 <TableColumn fx:id="columnaReferencia" prefWidth="163.0" text="Referencia" />
@@ -34,9 +34,9 @@
                   <TableColumn fx:id="columnaCantidad" prefWidth="85.0" text="Cantidad" />
               </columns>
             </TableView>
-            <AnchorPane prefHeight="200.0" prefWidth="336.0" style="-fx-background-color: #a9ccb7;" GridPane.columnIndex="1">
+            <AnchorPane prefHeight="200.0" prefWidth="336.0" style="-fx-background-color: #E3E3E3;" GridPane.columnIndex="1">
                <children>
-                  <Label layoutX="105.0" layoutY="14.0" text="PRODUCTOS">
+                  <Label layoutX="110.0" layoutY="14.0" text="PRODUCTOS">
                      <font>
                         <Font name="System Bold" size="21.0" />
                      </font>
@@ -63,7 +63,7 @@
                         <Insets />
                      </opaqueInsets>
                   </Button>
-                  <AnchorPane fx:id="contenedorModificar" prefHeight="454.0" prefWidth="346.0" style="-fx-background-color: #a9ccb7;" visible="false">
+                  <AnchorPane fx:id="contenedorModificar" prefHeight="454.0" prefWidth="346.0" style="-fx-background-color: #E3E3E3;" visible="false">
                      <children>
                         <Label layoutX="21.0" layoutY="21.0" text="MOFICAR/BORRAR PRODUCTO">
                            <font>
@@ -160,7 +160,7 @@
                         </ImageView>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="contenedorAgregar" prefHeight="454.0" prefWidth="346.0" style="-fx-background-color: #a9ccb7;" visible="false">
+                  <AnchorPane fx:id="contenedorAgregar" prefHeight="454.0" prefWidth="346.0" style="-fx-background-color: #E3E3E3;" visible="false">
                      <children>
                         <Label alignment="CENTER" layoutX="14.0" layoutY="107.0" maxWidth="1.7976931348623157E308" text="Nombre">
                            <font>

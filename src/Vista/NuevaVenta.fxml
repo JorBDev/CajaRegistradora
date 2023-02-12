@@ -13,9 +13,9 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #a9ccb7;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.NuevaVentaController">
+<AnchorPane id="AnchorPane" fx:id="vistaNuevaVenta" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.NuevaVentaController">
    <children>
-      <SplitPane dividerPositions="0.9933628318584071" orientation="VERTICAL" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #a9ccb7;">
+      <SplitPane dividerPositions="0.9933628318584071" orientation="VERTICAL" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;">
          <items>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                <children>
@@ -87,7 +87,7 @@
                         <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="txtNombreCliente" layoutX="164.0" layoutY="373.0" prefHeight="25.0" prefWidth="131.0" />
+                  <TextField fx:id="txtNombreCliente" disable="true" layoutX="164.0" layoutY="373.0" prefHeight="25.0" prefWidth="131.0" />
                   <Label alignment="CENTER" layoutX="26.0" layoutY="406.0" maxWidth="1.7976931348623157E308" text="Total Cancelado">
                      <font>
                         <Font name="System Bold" size="17.0" />

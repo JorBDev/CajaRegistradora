@@ -75,9 +75,6 @@ public class InventarioController implements Initializable {
     private Button btnAgregar;
     @FXML
     private ImageView btnRegresarAgg;
-
-    ObservableList<Producto> productos;
-    private int posicionProductoEnTabla;
     @FXML
     private Button btnEliminar;
     @FXML
@@ -91,6 +88,8 @@ public class InventarioController implements Initializable {
     @FXML
     private TextField txtCantidadAgg;
     
+    ObservableList<Producto> productos;
+    private int posicionProductoEnTabla;
     
     /**
      * Initializes the controller class.
@@ -287,13 +286,7 @@ public class InventarioController implements Initializable {
                 }
             }
         }
-        
-        
-        
-        
     }
 
-
-    
     
 }

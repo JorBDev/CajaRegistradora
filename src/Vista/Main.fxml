@@ -12,15 +12,15 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="590.0" prefWidth="1115.0" style="-fx-background-color: #85b799;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.MainController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="590.0" prefWidth="1115.0" style="-fx-background-color: #FFF;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.MainController">
    <top>
-      <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" prefHeight="93.0" prefWidth="1070.0" spacing="147.0" style="-fx-background-color: #85b799;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" prefHeight="93.0" prefWidth="1070.0" spacing="130.0" style="-fx-background-color: #FFF;" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" textFill="#d64a2f">
+            <Label alignment="CENTER" textFill="#29aae1">
                <graphic>
                   <ImageView fitHeight="115.0" fitWidth="190.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../imagenes/icono.png" />
+                        <Image url="@../imagenes/logo.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -35,17 +35,17 @@
                         <Font name="System Bold" size="21.0" />
                      </font>
                   </Label>
-                  <Label fx:id="txtNombre" textFill="#d64a2f">
+                  <Label fx:id="txtNombre" textFill="#29aae1">
                      <font>
                         <Font name="System Bold" size="21.0" />
                      </font>
                   </Label>
                </children>
                <HBox.margin>
-                  <Insets left="100.0" />
+                  <Insets left="130.0" />
                </HBox.margin>
             </HBox>
-            <Button fx:id="btnCerrarSesion" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="44.0" prefWidth="152.0" style="-fx-background-color: transparent; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #000;" text="Cerra Sesión">
+            <Button fx:id="btnCerrarSesion" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="44.0" prefWidth="152.0" style="-fx-background-color: transparent; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #000;" text="Cerrar Sesión" textFill="#29aae1">
                <font>
                   <Font name="System Bold" size="19.0" />
                </font>
@@ -63,16 +63,9 @@
       </HBox>
    </top>
    <left>
-      <VBox alignment="TOP_CENTER" prefHeight="451.0" prefWidth="214.0" spacing="45.0" style="-fx-background-color: #85b799;" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" prefHeight="451.0" prefWidth="214.0" spacing="45.0" style="-fx-background-color: #FFF;" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="btnNuevaVenta" mnemonicParsing="false" onAction="#actionEvent" prefHeight="40.0" prefWidth="177.0" style="-fx-background-color: #5d9e77; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #d64a2f;" text="Nueva Venta" textFill="WHITE">
-               <font>
-                  <Font name="Cooper Black" size="20.0" />
-               </font>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <Button fx:id="btnInventario" mnemonicParsing="false" onAction="#actionEvent" prefHeight="40.0" prefWidth="177.0" style="-fx-background-color: #5d9e77; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #d64a2f;" text="Inventario" textFill="WHITE">
+            <Button fx:id="btnNuevaVenta" mnemonicParsing="false" onAction="#actionEvent" prefHeight="40.0" prefWidth="177.0" style="-fx-background-color: ##E3E3E3; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #000;" text="Nueva Venta">
                <font>
                   <Font name="Cooper Black" size="20.0" />
                </font>
@@ -80,7 +73,23 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button fx:id="btnVentasHoy" mnemonicParsing="false" onAction="#actionEvent" prefWidth="177.0" style="-fx-background-color: #5d9e77; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #d64a2f;" text="Ventas de Hoy" textFill="WHITE">
+            <Button fx:id="btnInventario" mnemonicParsing="false" onAction="#actionEvent" prefHeight="40.0" prefWidth="177.0" style="-fx-background-color: ##E3E3E3; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #000;" text="Inventario">
+               <font>
+                  <Font name="Cooper Black" size="20.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="btnVentasHoy" mnemonicParsing="false" onAction="#actionEvent" prefWidth="177.0" style="-fx-background-color: ##E3E3E3; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #000;" text="Ventas de Hoy">
+               <font>
+                  <Font name="Cooper Black" size="20.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="btnClientes" mnemonicParsing="false" onAction="#actionEvent" prefWidth="177.0" style="-fx-background-color: ##E3E3E3; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #000;" text="Clientes">
                <font>
                   <Font name="Cooper Black" size="20.0" />
                </font>
@@ -101,7 +110,7 @@
       </VBox>
    </left>
    <center>
-      <StackPane fx:id="contenedor" prefHeight="451.0" prefWidth="881.0" style="-fx-background-color: #a9ccb7;" BorderPane.alignment="CENTER" />
+      <StackPane fx:id="contenedor" prefHeight="451.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" BorderPane.alignment="CENTER" />
    </center>
    <padding>
       <Insets bottom="30.0" right="30.0" />

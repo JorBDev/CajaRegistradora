@@ -29,6 +29,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 import javax.swing.JOptionPane;
 
 /**
@@ -92,16 +94,25 @@ public class NuevaVentaController implements Initializable {
     private ObservableList<Producto> productosFactura;
     private Producto p;
     private Usuario usuario;
+    AnchorPane vistaNuevaVenta;
     
-    public void setUsuario(Usuario usuario){
+    private void setUsuario(Usuario usuario){
         this.usuario = usuario;
+    }
+    private void setVistaNuevaVenta( AnchorPane vistaNuevaVenta){
+        this.vistaNuevaVenta = vistaNuevaVenta;
+    }
+    public void inicializarAtributos(Usuario usuario, AnchorPane vistaNuevaVenta){
+        setUsuario(usuario);
+        setVistaNuevaVenta(vistaNuevaVenta);
+        //System.out.println("vistaNuevaVenta es visible: "+this.vistaNuevaVenta.isVisible());
     }
 
     /**
      * Initializes the controller class.
      */
     @Override
-    public void initialize(URL url, ResourceBundle rb) {
+    public void initialize(URL location, ResourceBundle resources) {
         inicializarTablas();
         productosFactura = FXCollections.observableArrayList();
         tablaFactura.setItems(productosFactura);
@@ -352,11 +363,15 @@ public class NuevaVentaController implements Initializable {
                 JOptionPane.showMessageDialog(null, "El Devuelto es: "+(totalCancelado - totalPagar));
             }
         }
-        registrarVenta();
+        
+        System.out.println("vistaNuevaVenta: ");
+        Stage myStage = (Stage) this.crearFactura.getScene().getWindow();
+        myStage.close();
+        /*registrarVenta();
         registrarDetalle(totalCancelado);
         actualizarCantidad();
         limpiarTablaFactura();
-        limpiarTodosLosCampos();
+        limpiarTodosLosCampos();*/
     }
     private void registrarVenta() {
         VentaDAO vDao = new VentaDAO();
