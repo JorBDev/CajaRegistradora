@@ -31,6 +31,8 @@ import javafx.stage.Stage;
 public class MainController implements Initializable {
 
     @FXML
+    private Label txtNombre;
+    @FXML
     private Button btnCerrarSesion;
     @FXML
     private Button btnNuevaVenta;
@@ -41,13 +43,14 @@ public class MainController implements Initializable {
     @FXML
     private Button btnClientes;
     @FXML
-    private StackPane contenedor;
-
+    private Button btnPremios;
     @FXML
-    private Label txtNombre;
+    private StackPane contenedor;
     
     private AnchorPane vistaNuevaVenta;
+    
     private Usuario usuario;
+    
 
     /**
      * Initializes the controller class.
@@ -58,7 +61,7 @@ public class MainController implements Initializable {
         this.usuario = usuario;
         
         try {
-            vistaNuevaVenta = loadFormNuevaVentaCliente("NuevaVentaCliente", usuario );
+            vistaNuevaVenta = loadFormNuevaVenta("NuevaVenta", usuario );
             contenedor.getChildren().add(vistaNuevaVenta);
             vistaNuevaVenta.setVisible(true);
         } catch (IOException ex) {
@@ -73,12 +76,12 @@ public class MainController implements Initializable {
     }    
     
     //paso 2 interfaz
-    private AnchorPane loadFormNuevaVentaCliente(String vista, Usuario usuario) throws IOException{
+    private AnchorPane loadFormNuevaVenta(String vista, Usuario usuario) throws IOException{
         
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/"+vista+".fxml"));
         AnchorPane anchorPane = (AnchorPane) loader.load();
         
-        NuevaVentaClienteController controlador = loader.getController();
+        NuevaVentaController controlador = loader.getController();
         controlador.setUsuario(usuario);
         
         return anchorPane;
@@ -159,6 +162,13 @@ public class MainController implements Initializable {
             AnchorPane vistaClientes = loadForm("Clientes");
             contenedor.getChildren().add(vistaClientes);
             vistaClientes.setVisible(true);
+            vistaNuevaVenta.setVisible(false);
+        }else if(evt.equals(btnPremios)){
+            if(contenedor.getChildren().size() > 1)
+                contenedor.getChildren().remove(1);
+            AnchorPane vistaPremios = loadForm("Premios");
+            contenedor.getChildren().add(vistaPremios);
+            vistaPremios.setVisible(true);
             vistaNuevaVenta.setVisible(false);
         }
     }

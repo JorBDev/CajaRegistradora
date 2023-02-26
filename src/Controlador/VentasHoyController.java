@@ -1,14 +1,14 @@
-/*
+    /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
 package Controlador;
 
 import Modelo.Detalle;
-import Modelo.Producto;
 import Modelo.Usuario;
 import Modelo.Venta;
 import Modelo.VentaDAO;
+import Modelo.VentasHoy;
 import java.net.URL;
 import java.sql.Date;
 import java.util.List;
@@ -35,7 +35,7 @@ public class VentasHoyController implements Initializable {
 
     Usuario usuario;
     @FXML
-    private TableView<Venta> tablaVentas;
+    private TableView<VentasHoy> tablaVentas;
     @FXML
     private TableColumn<Venta, String> columnaCliente;
     @FXML
@@ -45,9 +45,11 @@ public class VentasHoyController implements Initializable {
     @FXML
     private DatePicker fecha;
     @FXML
+    private DatePicker fechaFin;
+    @FXML
     private Label labelTotalDia;
     
-    private ObservableList<Venta> ventas;
+    private ObservableList<VentasHoy> ventas;
     
     @FXML
     private TableView<Detalle> tablaDetallesVenta;
@@ -59,8 +61,19 @@ public class VentasHoyController implements Initializable {
     private TableColumn<Detalle, Integer> columnaCantidad;
     @FXML
     private TableColumn<Detalle, Float> columnaPrecioTotal;
+    @FXML
+    private TableColumn<Detalle, String> columnaCedula;
     
     private ObservableList<Detalle> detallesVenta;
+    @FXML
+    private TableColumn<Venta, Date> columnaFecha;
+    
+    
+    void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+    
+    
     /**
      * Initializes the controller class.
      */
@@ -69,55 +82,45 @@ public class VentasHoyController implements Initializable {
         inicializarTabla();
         java.util.Date d = new java.util.Date();
         java.sql.Date date = new java.sql.Date(d.getTime());
-        ventas = FXCollections.observableArrayList(new VentaDAO().listarventas(date));
+        ventas = FXCollections.observableArrayList(new VentaDAO().listarVentas(date));
         tablaVentas.setItems(ventas);
         totalPagar();
         
         // Seleccionar las tuplas de la tabla de las personas
-        final ObservableList<Venta> tablaProductoSel = tablaVentas.getSelectionModel().getSelectedItems();
+        final ObservableList<VentasHoy> tablaProductoSel = tablaVentas.getSelectionModel().getSelectedItems();
         tablaProductoSel.addListener(selectorTablaVentas);
     }
-
-    void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
     
-    private final ListChangeListener<Venta> selectorTablaVentas =
-            (ListChangeListener.Change<? extends Venta> c) -> {
+    private final ListChangeListener<VentasHoy> selectorTablaVentas =
+            (ListChangeListener.Change<? extends VentasHoy> c) -> {
                 ponerDetallesVentaSeleccionada();
             };
 
     private void ponerDetallesVentaSeleccionada() {
-        Venta v = getTablaVentaSeleccionado();
+        VentasHoy v = getTablaVentaSeleccionado();
         if(v == null) return;
         detallesVenta = FXCollections.observableArrayList (new VentaDAO().listarDetallesVenta(v.getId()));
         tablaDetallesVenta.setItems(detallesVenta);
     }
     
-    public Venta getTablaVentaSeleccionado() {
+    public VentasHoy getTablaVentaSeleccionado() {
         if (tablaVentas != null) {
-            List<Venta> tabla = tablaVentas.getSelectionModel().getSelectedItems();
+            List<VentasHoy> tabla = tablaVentas.getSelectionModel().getSelectedItems();
             if (tabla.size() == 1) {
-                final Venta competicionSeleccionada = tabla.get(0);
+                final VentasHoy competicionSeleccionada = tabla.get(0);
                 return competicionSeleccionada;
             }
         }
         return null;
     }
     
-    @FXML
-    private void fecha(ActionEvent event) {
-        java.sql.Date date = Date.valueOf(fecha.getValue());
-        ventas = FXCollections.observableArrayList(new VentaDAO().listarventas(date));
-        tablaVentas.setItems(ventas);
-        totalPagar();
-    }
-    
     private void inicializarTabla() {
         // Tabla Ventas
+        columnaCedula.setCellValueFactory(new PropertyValueFactory<>("cedula"));
         columnaCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
         columnaVendedor.setCellValueFactory(new PropertyValueFactory<>("vendedor"));
         columnaTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+        columnaFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         
         // Tabla Detalles Venta
         columnaProducto.setCellValueFactory(new PropertyValueFactory<>("nombre"));
@@ -128,9 +131,30 @@ public class VentasHoyController implements Initializable {
     
     private void totalPagar() {
         float totalPagar = 0;
-        for(Venta v: ventas){
+        for(VentasHoy v: ventas){
             totalPagar += v.getTotal();
         }
-        labelTotalDia.setText(""+totalPagar);
+        labelTotalDia.setText(String.format("%,.2f", totalPagar));
+    }
+
+    @FXML
+    private void fecha(ActionEvent event) {
+        float prueba = (float) 210500.33;
+        System.out.println("210500.33: "+String.format("%,.2f", prueba));
+        java.sql.Date date = Date.valueOf(fecha.getValue());
+        ventas = FXCollections.observableArrayList(new VentaDAO().listarVentas(date));
+        tablaVentas.setItems(ventas);
+        fechaFin.setValue(null);
+        totalPagar();
+    }
+    
+    @FXML
+    private void fechaFin(ActionEvent event) {
+        if(fechaFin.getValue() == null)return;
+        java.sql.Date date = Date.valueOf(fecha.getValue());
+        java.sql.Date dateFin = Date.valueOf(fechaFin.getValue());
+        ventas = FXCollections.observableArrayList(new VentaDAO().listarVentas(date,dateFin));
+        tablaVentas.setItems(ventas);
+        totalPagar();
     }
 }

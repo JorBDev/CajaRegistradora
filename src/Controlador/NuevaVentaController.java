@@ -4,6 +4,8 @@
  */
 package Controlador;
 
+import Modelo.Cliente;
+import Modelo.ClienteDAO;
 import Modelo.Detalle;
 import Modelo.Producto;
 import Modelo.ProductoDAO;
@@ -12,14 +14,19 @@ import Modelo.Venta;
 import Modelo.VentaDAO;
 import java.net.URL;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -90,22 +97,54 @@ public class NuevaVentaController implements Initializable {
     private TableColumn<Producto, Float> columnaPrecio2;
     @FXML
     private TableColumn<Producto, String> columnaReferencia2;
+    @FXML
+    AnchorPane vistaNuevaVenta;
+    @FXML
+    private AnchorPane vistaNuevaVentaCliente;
+    @FXML
+    private TextField txtCedulaCliente;
+    @FXML
+    private TextField txtCedulaReferido;
+    @FXML
+    private ImageView btnBuscarCedulaCliente;
+    @FXML
+    private ImageView btnBuscarCedulaReferido;
+    @FXML
+    private TextField txtNombreClienteReferido;
+    @FXML
+    private Button btnCrearNuevaVenta;
+    @FXML
+    private TextField txtBuscarCliente;
+    @FXML
+    private TableColumn<Cliente, String> columnaNombre;
+    @FXML
+    private TableColumn<Cliente, String> columnaCedula;
+    @FXML
+    private TableColumn<Cliente, Float> columnaPuntos;
+    @FXML
+    private TableView<Cliente> tablaClientesBuscados;
+    @FXML
+    private ImageView btnBuscarCliente;
+    @FXML
+    private TextField txtNombreCliente1;
+    @FXML
+    private Label labelIva;
+    @FXML
+    private Label labelTotal;
+    @FXML
+    private CheckBox checkIva;
     
     private ObservableList<Producto> productosFactura;
     private Producto p;
+    private Cliente c;
+    private Cliente cReferido = null;
+
     private Usuario usuario;
-    AnchorPane vistaNuevaVenta;
     
-    private void setUsuario(Usuario usuario){
+    
+    
+    public void setUsuario(Usuario usuario){
         this.usuario = usuario;
-    }
-    private void setVistaNuevaVenta( AnchorPane vistaNuevaVenta){
-        this.vistaNuevaVenta = vistaNuevaVenta;
-    }
-    public void inicializarAtributos(Usuario usuario, AnchorPane vistaNuevaVenta){
-        setUsuario(usuario);
-        setVistaNuevaVenta(vistaNuevaVenta);
-        //System.out.println("vistaNuevaVenta es visible: "+this.vistaNuevaVenta.isVisible());
     }
 
     /**
@@ -208,6 +247,16 @@ public class NuevaVentaController implements Initializable {
         txtCantidadExistente.setText("");
     }
     
+    private void limpiarFormularioCliente(){
+        txtNombreCliente.setText("");
+        txtCedulaCliente.setText("");
+        txtNombreClienteReferido.setText("");
+        txtCedulaReferido.setText("");
+        // Limpiar tabla de busqueda cliente
+        txtBuscarCliente.setText("");
+        tablaClientesBuscados.setItems(FXCollections.observableArrayList());
+    }
+    
     @FXML
     private void txtCantidadEnter(KeyEvent event) {
         if(event.getCode() == KeyCode.ENTER)
@@ -275,13 +324,20 @@ public class NuevaVentaController implements Initializable {
         return indiceProducto;
     }
     
-    // Genera y muestra el Total a pagar
+    // Genera y muestra total, iva y total a pagar
     private void totalPagar() {
-        float totalPagar = 0;
+        float totalPagar, iva=0, total = 0;
         for(Producto pro: productosFactura){
-            totalPagar += pro.getPrecioTotal();
+            total += pro.getPrecioTotal();
         }
-        labelTotalPagar.setText(""+totalPagar);
+        if(checkIva.isSelected())
+            iva = (float) (total * 0.19);
+        
+        totalPagar = iva + total;
+        
+        labelTotal.setText(String.format("%,.2f", total));
+        labelIva.setText(String.format("%,.2f", iva));
+        labelTotalPagar.setText(String.format("%,.2f", totalPagar));
     }
 
     @FXML
@@ -313,13 +369,14 @@ public class NuevaVentaController implements Initializable {
         if(!nombre.equals("")){
             ObservableList<Producto> productos = FXCollections.observableArrayList(new ProductoDAO().buscarNombre(txtBuscarProducto.getText()));
             tablaProductosBuscados.setItems(productos);
-            for(Producto p: productos){
-                System.out.println("nombre:" + p.getNombre());
-            }
         }
     }
     
     private void inicializarTablas() {
+        // Tabla Busqueda de Clientes
+        columnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        columnaCedula.setCellValueFactory(new PropertyValueFactory<>("cedula"));
+        columnaPuntos.setCellValueFactory(new PropertyValueFactory<>("puntos"));
         // Tabla Factura
         columnaDescripcion.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         columnaReferencia.setCellValueFactory(new PropertyValueFactory<>("referencia"));
@@ -331,6 +388,7 @@ public class NuevaVentaController implements Initializable {
         columnaReferencia2.setCellValueFactory(new PropertyValueFactory<>("referencia"));
         columnaPrecio2.setCellValueFactory(new PropertyValueFactory<>("precio"));
         columnaCantidad2.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
+        
     }
 
     @FXML
@@ -353,8 +411,9 @@ public class NuevaVentaController implements Initializable {
             JOptionPane.showMessageDialog(null, "El Campo Total Cancelado no Puede ir Vacío");
             return;
         }else{
+            
             totalCancelado = Float.valueOf(txtTotalCancelado.getText());
-            Float totalPagar = Float.valueOf(labelTotalPagar.getText());
+            Float totalPagar = Float.valueOf(convertirFloat(labelTotalPagar.getText()));
             
             if(totalCancelado < totalPagar){
                 JOptionPane.showMessageDialog(null, "El Total a Cancelar no Puede Ser Menor al Total a Pagar");
@@ -364,36 +423,36 @@ public class NuevaVentaController implements Initializable {
             }
         }
         
-        System.out.println("vistaNuevaVenta: ");
-        Stage myStage = (Stage) this.crearFactura.getScene().getWindow();
-        myStage.close();
-        /*registrarVenta();
-        registrarDetalle(totalCancelado);
+        vistaNuevaVenta.setVisible(false);
+        
+        registrarVenta();
+        registrarDetalle();
         actualizarCantidad();
         limpiarTablaFactura();
-        limpiarTodosLosCampos();*/
+        limpiarTodosLosCampos();
     }
     private void registrarVenta() {
         VentaDAO vDao = new VentaDAO();
         Venta v = new Venta();
         
         java.util.Date d = new java.util.Date();
-        java.sql.Date fecha = new java.sql.Date(d.getTime());
+        java.sql.Date fecha = new java.sql.Date(d.getTime());        
         
-        String cliente = "Cliente Ocasional";
-        if(!txtNombreCliente.getText().equals(""))
-            cliente = txtNombreCliente.getText();
-        
-        v.setCliente(cliente);
-        v.setVendedor(usuario.getNombre());
-        v.setTotal(Float.parseFloat(labelTotalPagar.getText()));
+        v.setId_cliente(c.getId());
+        v.setId_vendedor(usuario.getId());
+        v.setTotal(convertirFloat(labelTotal.getText()));
         v.setFecha(fecha);
+        v.setImpuestos(convertirFloat(labelIva.getText()));
+        vDao.setContadorFactura();
+        v.setNumero(vDao.getContadorFactura());
         vDao.registrarVenta(v);
         
+        añadirPuntosReferido((v.getTotal() + v.getImpuestos()));
     }
 
-    private void registrarDetalle(Float cancelado) {
+    private void registrarDetalle() {
         VentaDAO vDao = new VentaDAO();
+        int numeroFactura = vDao.getContadorFactura();
         int id = vDao.idUltimaVenta();
         Detalle detalleVenta = new Detalle();
         for (Producto pro: productosFactura) {
@@ -402,16 +461,20 @@ public class NuevaVentaController implements Initializable {
             detalleVenta.setPrecioTotal(pro.getPrecioTotal());
             detalleVenta.setId_venta(id);
             vDao.registrarDetalle(detalleVenta);
-
         }
         
-        String cliente = "Cliente Ocasional";
-        if(!txtNombreCliente.getText().equals(""))
-            cliente = txtNombreCliente.getText();
         String vendedor = usuario.getNombre();
-        Float totalPagar = Float.valueOf(labelTotalPagar.getText());
         
-        vDao.imprimir(cliente, vendedor, totalPagar,cancelado, productosFactura);
+        Float iva = convertirFloat(labelIva.getText());
+        Float total = convertirFloat(labelTotal.getText());
+        
+        java.util.Date d = new java.util.Date();
+        java.sql.Date fecha = new java.sql.Date(d.getTime());
+        
+        System.out.println("nombre cliente: "+c.getNombre());
+        System.out.println("telefono cliente: "+c.getTelefono());
+
+        vDao.imprimir(c, vendedor, fecha+"", fecha+"",numeroFactura, productosFactura, iva, total);
         //int cliente = Integer.parseInt(txtIdCV.getText());
         //vdao.pdfV(id, cliente, Totalpagar, LabelVendedor.getText());
     }
@@ -428,16 +491,178 @@ public class NuevaVentaController implements Initializable {
         }
     }
     
+    private void añadirPuntosReferido(float total) {
+        System.out.println("Agregamos puntos");
+        System.out.println((cReferido == null ? "cR es null":"Cr no es null"));
+        if(cReferido == null)
+            return;
+        System.out.println("Agregando puntos a "+cReferido.getNombre());
+        
+        float puntosReferido = cReferido.getPuntos();
+        if(total >= 180000 && total <= 300000)
+            cReferido.setPuntos((float) (puntosReferido + (total*0.01)));
+        else if(total > 300000 && total <= 700000)
+            cReferido.setPuntos((float) (puntosReferido + (total*0.015)));
+        else if(total > 700000)
+            cReferido.setPuntos((float) (puntosReferido + (total*0.02)));
+        else
+            return;
+        
+        ClienteDAO cliente = new ClienteDAO();
+        cliente.modificar(cReferido);
+    }
+    
     private void limpiarTablaFactura(){
         productosFactura.clear();
     }
     
     private void limpiarTodosLosCampos(){
         limpiarFormulario();
+        limpiarFormularioCliente();
         txtReferencia.setText("");
-        txtNombreCliente.setText("");
+        txtNombreCliente1.setText("");
         txtTotalCancelado.setText("");
         labelTotalPagar.setText("0");
+        labelIva.setText("0");
+        labelTotal.setText("0");
+        
+    }
+    
+    // Vista nueva venta cliente
+    
+    @FXML
+    private void buscarCedulaClienteEnter(KeyEvent event) {
+        if(event.getCode() == KeyCode.ENTER)
+            buscarClienteCedula();
+    }
+
+    @FXML
+    private void buscarCedulaReferidoEnter(KeyEvent event) {
+        if(event.getCode() == KeyCode.ENTER)
+            buscarClienteReferidoCedula();
+    }
+
+    @FXML
+    private void buscarCedulaCliente(MouseEvent event) {
+        buscarClienteCedula();
+    }
+
+    @FXML
+    private void buscarCedulaReferido(MouseEvent event) {
+        buscarClienteReferidoCedula();
+    }
+
+    @FXML
+    private void buscarClienteEnter(KeyEvent event) {
+        if(event.getCode() == KeyCode.ENTER)
+            buscarClienteNombre();
+    }
+
+    @FXML
+    private void buscarCliente(MouseEvent event) {
+        buscarClienteNombre();
+    }
+    
+
+    @FXML
+    private void actionEvent(ActionEvent event) {
+        Object evt = event.getSource();
+        if(evt.equals(btnCrearNuevaVenta)){
+            if(txtNombreCliente.getText().equals("")){
+                JOptionPane.showMessageDialog(null, "Por favor, ingrese un cliente");
+                return;
+            }
+            
+            
+            if(!(txtNombreClienteReferido.getText().equals(""))){
+                
+                if(c.getCedula().equals(cReferido.getCedula())){
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Información");
+                    alert.setHeaderText(null);
+                    alert.setContentText("El referido no puede ser el mismo cliente");
+
+                    alert.showAndWait();
+                    // Limpiar campo de referido y objeto.
+                    txtCedulaReferido.setText("");
+                    txtNombreClienteReferido.setText("");
+                    cReferido = null;
+                    
+                    return;
+                }
+                
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Confirmación");
+                alert.setHeaderText(null);
+                alert.setContentText("¿Este es un trabajo completo?");
+
+                ButtonType botonSi = new ButtonType("Sí");
+                ButtonType botonNo = new ButtonType("No");
+                alert.getButtonTypes().setAll(botonSi, botonNo);
+
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.get() != botonSi){
+                    // El usuario presionó el botón no o cerró la alerta
+                    System.out.println("el trabajo no es completo");
+                    cReferido = null;
+                }
+            }
+            // Mostramos la vista para crear la nueva venta
+            
+            vistaNuevaVenta.setVisible(true);
+            
+        }
+    }
+    private void buscarClienteNombre(){
+        String nombre = txtBuscarCliente.getText();
+        if(!nombre.equals("")){
+            ObservableList<Cliente> clientes = FXCollections.observableArrayList(new ClienteDAO().buscarNombre(txtBuscarCliente.getText()));
+            tablaClientesBuscados.setItems(clientes);
+        }
+    }
+    
+    private void buscarClienteCedula() {
+        String cedula = txtCedulaCliente.getText();
+        if(!cedula.equals("")){
+            c = new ClienteDAO().buscar(cedula);
+            if(c == null)
+                return;
+            txtNombreCliente.setText(c.getNombre());
+            txtNombreCliente1.setText(c.getNombre());
+
+        }
+    }
+    
+    private void buscarClienteReferidoCedula() {
+        String cedula = txtCedulaReferido.getText();
+        if(!cedula.equals("")){
+            cReferido = new ClienteDAO().buscar(cedula);
+            if(c == null)
+                return;
+            txtNombreClienteReferido.setText(cReferido.getNombre());
+        }
+    }
+
+    @FXML
+    private void onCheckIva() {
+        totalPagar();
+    }
+
+    @FXML
+    private void onAtrasNuevaVenta() {
+        limpiarTablaFactura();
+        limpiarTodosLosCampos();
+        vistaNuevaVenta.setVisible(false);
+    }
+
+    public float convertirFloat(String numeroString){
+        float numero;
+        numeroString = numeroString.replace(".", "");
+        numeroString = numeroString.replace(",", ".");
+        
+        numero = Float.parseFloat(numeroString);
+        
+        return numero;
     }
     
 }

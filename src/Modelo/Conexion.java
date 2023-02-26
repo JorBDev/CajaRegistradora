@@ -11,8 +11,8 @@ import javax.swing.JOptionPane;
 public class Conexion {
     private String base ="tienda";
     private String user ="root";
-    private String password ="";
-    private String url ="jdbc:mysql://localhost:3307/"+base+"?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC";
+    private String password ="Jorge123+";
+    private String url ="jdbc:mysql://localhost:3306/"+base+"?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC";
     private Connection con = null;
     
     public Connection getConexion(){

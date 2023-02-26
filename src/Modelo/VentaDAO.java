@@ -39,14 +39,20 @@ public class VentaDAO extends Conexion{
     }
     
     public int registrarVenta(Venta v){
-        String sql = "INSERT INTO venta (cliente, vendedor, total, fecha) VALUES (?,?,?,?)";
+        String sql = "INSERT INTO venta (id_cliente, id_vendedor, total, fecha, numero, impuestos) VALUES (?,?,?,?,?,?)";
+        
         try {
             con = cn.getConexion();
             ps = con.prepareStatement(sql);
-            ps.setString(1, v.getCliente());
-            ps.setString(2, v.getVendedor());
+            ps.setInt(1, v.getId_cliente());
+            ps.setInt(2, v.getId_vendedor());
             ps.setFloat(3, v.getTotal());
             ps.setDate(4, v.getFecha());
+            ps.setInt(5,v.getNumero());
+            ps.setFloat(6, v.getImpuestos());
+            
+            System.out.println("query: "+sql);
+            System.out.println("paremtros: "+ps.getParameterMetaData());
             ps.execute();
         } catch (SQLException e) {
             System.out.println(e.toString());
@@ -120,21 +126,49 @@ public class VentaDAO extends Conexion{
        return listaDetalle;
     }
     
-    public List listarventas(Date fecha){
-       List<Venta> ListaVenta = new ArrayList();
-       String sql = "SELECT * FROM venta WHERE fecha = ?";
+    public List listarVentas(Date fecha){
+       List<VentasHoy> ListaVenta = new ArrayList();
+       String sql = "SELECT v.id, c.cedula, c.nombre as cliente, u.nombre as vendedor, v.total, v.fecha FROM venta v "
+               + "INNER JOIN usuario u on v.id_vendedor = u.id INNER JOIN cliente c on v.id_cliente = c.id WHERE v.fecha = ?";
        try {
            con = cn.getConexion();
            ps = con.prepareStatement(sql);
            ps.setDate(1, fecha);
            rs = ps.executeQuery();
            while (rs.next()) {               
-               Venta vent = new Venta();
+               VentasHoy vent = new VentasHoy();
                vent.setId(rs.getInt("id"));
+               vent.setCedula(rs.getString("cedula"));
                vent.setCliente(rs.getString("cliente"));
                vent.setVendedor(rs.getString("vendedor"));
-               vent.setFecha(fecha);
                vent.setTotal(rs.getFloat("total"));
+               vent.setFecha(rs.getDate("fecha"));
+               ListaVenta.add(vent);
+           }
+       } catch (SQLException e) {
+           System.out.println(e.toString());
+       }
+       return ListaVenta;
+   }
+    
+    public List listarVentas(Date fecha, Date fechaFin){
+       List<VentasHoy> ListaVenta = new ArrayList();
+       String sql = "SELECT v.id, c.cedula, c.nombre as cliente, u.nombre as vendedor, v.total, v.fecha FROM venta v "
+               + "INNER JOIN usuario u on v.id_vendedor = u.id INNER JOIN cliente c on v.id_cliente = c.id WHERE v.fecha BETWEEN ? AND ?";
+       try {
+           con = cn.getConexion();
+           ps = con.prepareStatement(sql);
+           ps.setDate(1, fecha);
+           ps.setDate(2, fechaFin);
+           rs = ps.executeQuery();
+           while (rs.next()) {               
+               VentasHoy vent = new VentasHoy();
+               vent.setId(rs.getInt("id"));
+               vent.setCedula(rs.getString("cedula"));
+               vent.setCliente(rs.getString("cliente"));
+               vent.setVendedor(rs.getString("vendedor"));
+               vent.setTotal(rs.getFloat("total"));
+               vent.setFecha(rs.getDate("fecha"));
                ListaVenta.add(vent);
            }
        } catch (SQLException e) {
@@ -153,9 +187,9 @@ public class VentaDAO extends Conexion{
             rs = ps.executeQuery();
             if (rs.next()) {
                 cl.setId(rs.getInt("id"));
-                cl.setCliente(rs.getString("cliente"));
+                cl.setId_cliente(rs.getInt("cliente"));
                 cl.setTotal(rs.getFloat("total"));
-                cl.setVendedor(rs.getString("vendedor"));
+                cl.setId_vendedor(rs.getInt("vendedor"));
                 cl.setFecha(rs.getDate("fecha"));
             }
         } catch (SQLException e) {
@@ -164,10 +198,15 @@ public class VentaDAO extends Conexion{
         return cl;
     }
     
-    public void imprimir(String cliente, String vendedor, Float totalPagar, Float totalCancelado, List<Producto> productosFactura) {
-        java.util.Date d = new java.util.Date();
-        java.sql.Date fecha = new java.sql.Date(d.getTime());
-        String descripcion = "\n\n";  
+    public void imprimir(Cliente cliente, String vendedor,String fecha, String fechaVencimiento, int numeroFactura, List<Producto> productosFactura, float iva, float total) {
+        //java.util.Date d = new java.util.Date();
+        //java.sql.Date fecha = new java.sql.Date(d.getTime());
+        System.out.println("imprimir;"+cliente.getNombre());
+        Factura factura = new Factura(cliente,vendedor, fecha, fechaVencimiento, numeroFactura, productosFactura, iva, total);
+        factura.crearFactura();
+        
+        //parametros: Cliente cliente, String vendedor, Float totalPagar, Float totalCancelado, List<Producto> productosFactura
+        /*String descripcion = "\n\n";  
         descripcion += "\tTIENDA NISSA | NIT: 73007676\t\n";
         descripcion += "\tCALLE: CR32-71\n";
         descripcion += "\tTELEFONO: 3235858142\n";
@@ -180,10 +219,41 @@ public class VentaDAO extends Conexion{
         }
         descripcion += "--------------------------------------------------------------------------------------\n";
         descripcion += "\t\t\tTotal: "+totalPagar+"\n";
-        descripcion += "Cancelado: "+totalCancelado+"\tDevulto: "+(totalCancelado - totalPagar)+"\n\n";
+        descripcion += "Cancelado: "+totalCancelado+"\tDevuelto: "+(totalCancelado - totalPagar)+"\n\n";
         descripcion += "Cliente: "+cliente+"\n";
         descripcion += "Vendedor: "+vendedor+"\n";
         
-        JOptionPane.showMessageDialog(null, new JTextArea(descripcion),"Factura", JOptionPane.PLAIN_MESSAGE);
+        JOptionPane.showMessageDialog(null, new JTextArea(descripcion),"Factura", JOptionPane.PLAIN_MESSAGE);*/
+    }
+    
+    // Consulta del contador de factura:
+    
+    public boolean setContadorFactura() {
+        try {
+            // Aumentar el contador de facturas
+            con = cn.getConexion();
+            ps = con.prepareStatement("UPDATE contador_facturas SET numero = numero + 1");
+            ps.execute();
+            return true;
+        } catch (SQLException e) {
+            System.out.println(e.toString());
+            return false;
+        }
+    }
+    
+    public int getContadorFactura() {
+       int factura = 0;
+        try {
+            // Consultar el valor actual del contador
+            con = cn.getConexion();
+            ps = con.prepareStatement("SELECT numero FROM contador_facturas");
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                factura = rs.getInt("numero");
+            }
+        } catch (SQLException e) {
+            System.out.println(e.toString());
+        }
+        return factura;
     }
 }

@@ -41,6 +41,8 @@ public class ClientesController implements Initializable {
     @FXML
     private TableColumn<Cliente, String> columnaNombre;
     @FXML
+    private TableColumn<Cliente, String> columnaTelefono;
+    @FXML
     private Button btnBuscarCliente;
     @FXML
     private Button btnAgregarCliente;
@@ -76,6 +78,18 @@ public class ClientesController implements Initializable {
     private TextField txtPuntos;
     @FXML
     private TextField txtCedulaAgg;
+    @FXML
+    private TextField txtCiudad;
+    @FXML
+    private TextField txtDireccion;
+    @FXML
+    private TextField txtTelefono;
+    @FXML
+    private TextField txtTelefonoAgg;
+    @FXML
+    private TextField txtCiudadAgg;
+    @FXML
+    private TextField txtDireccionAgg;
     
     ObservableList<Cliente> clientes;
     private int posicionClienteEnTabla;
@@ -95,9 +109,10 @@ public class ClientesController implements Initializable {
     private void inicializarTablaClientes() {
         columnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         columnaCedula.setCellValueFactory(new PropertyValueFactory<>("cedula"));
+        columnaTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));        
         columnaPuntos.setCellValueFactory(new PropertyValueFactory<>("puntos"));
         
-        clientes = FXCollections.observableArrayList(new ClienteDAO().ListarProductos());
+        clientes = FXCollections.observableArrayList(new ClienteDAO().ListarClientes());
         tablaClientes.setItems(clientes);
     }
     
@@ -158,6 +173,9 @@ public class ClientesController implements Initializable {
             txtNombre.setText(cliente.getNombre());
             txtCedula.setText(cliente.getCedula());
             txtPuntos.setText(cliente.getPuntos()+"");
+            txtTelefono.setText(cliente.getTelefono());
+            txtCiudad.setText(cliente.getCiudad());
+            txtDireccion.setText(cliente.getDireccion());
         }else {
             limpiarFormulario();
         }
@@ -168,9 +186,15 @@ public class ClientesController implements Initializable {
         txtNombre.setText("");
         txtCedula.setText("");
         txtPuntos.setText("");
+        txtTelefono.setText("");
+        txtCiudad.setText("");
+        txtDireccion.setText("");
         
         txtNombreAgg.setText("");
         txtCedulaAgg.setText("");
+        txtTelefonoAgg.setText("");
+        txtCiudadAgg.setText("");
+        txtDireccionAgg.setText("");
     }
 
     @FXML
@@ -223,14 +247,17 @@ public class ClientesController implements Initializable {
         ClienteDAO consulta = new ClienteDAO();
         
         if(evt.equals(btnAgregar)){
-            if(txtNombreAgg.getText().isEmpty() || txtCedulaAgg.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ningun campo vacío");
+            if(txtNombreAgg.getText().isEmpty() || txtCedulaAgg.getText().isEmpty() || txtTelefonoAgg.getText().isEmpty()){
+                JOptionPane.showMessageDialog(null, "No puede haber ninguno de los 3 primeros campos vacíos");
                 return;
             }
             
             Cliente cliente = new Cliente();
             cliente.setNombre(txtNombreAgg.getText());
             cliente.setCedula(txtCedulaAgg.getText());
+            cliente.setTelefono(txtTelefonoAgg.getText());
+            cliente.setCiudad(txtCiudadAgg.getText());
+            cliente.setDireccion(txtDireccionAgg.getText());
             
             if(consulta.registrar(cliente)){
                 clientes.add(cliente);
@@ -238,9 +265,10 @@ public class ClientesController implements Initializable {
             }
             
         }else{
-            if(txtNombre.getText().isEmpty() || txtCedula.getText().isEmpty() || 
-                    txtPuntos.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ningun campo vacío");
+            System.out.println("Prueba: "+txtNombre.getText() + txtCedula.getText() + txtPuntos.getText()+ txtTelefono.getText());
+            if(txtNombre.getText().isEmpty() || txtCedula.getText().isEmpty() || txtPuntos.getText().isEmpty()
+                     || txtTelefono.getText().isEmpty()){
+                JOptionPane.showMessageDialog(null, "No puede haber ningun de los primeros 4 campos vacíos");
                 return;
             }
             if(posicionClienteEnTabla == -1)return;
@@ -249,6 +277,9 @@ public class ClientesController implements Initializable {
             cliente.setNombre(txtNombre.getText());
             cliente.setCedula(txtCedula.getText());
             cliente.setPuntos(Float.parseFloat(txtPuntos.getText()));
+            cliente.setTelefono(txtTelefono.getText());
+            cliente.setCiudad(txtCiudad.getText());
+            cliente.setDireccion(txtDireccion.getText());
         
             if(evt.equals(btnActualizar)){
                 if(consulta.modificar(cliente)){

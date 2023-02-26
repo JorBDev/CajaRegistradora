@@ -13,23 +13,31 @@ public class Cliente {
     private String nombre;
     private String cedula;
     private float puntos;
+    private String telefono;
+    private String ciudad;
+    private String direccion;
 
     public Cliente() {
     }
 
-    public Cliente(int id, String nombre, String cedula, float puntos) {
+    public Cliente(String nombre, String cedula, float puntos, String telefono, String ciudad, String direccion) {
+        this.nombre = nombre;
+        this.cedula = cedula;
+        this.puntos = puntos;
+        this.telefono = telefono;
+        this.ciudad = ciudad;
+        this.direccion = direccion;
+    }
+
+    public Cliente(int id, String nombre, String cedula, float puntos, String telefono, String ciudad, String direccion) {
         this.id = id;
         this.nombre = nombre;
         this.cedula = cedula;
         this.puntos = puntos;
+        this.telefono = telefono;
+        this.ciudad = ciudad;
+        this.direccion = direccion;
     }
-
-    public Cliente(String nombre, String cedula, float puntos) {
-        this.nombre = nombre;
-        this.cedula = cedula;
-        this.puntos = puntos;
-    }
-    
     
     public int getId() {
         return id;
@@ -62,7 +70,28 @@ public class Cliente {
     public void setPuntos(float puntos) {
         this.puntos = puntos;
     }
-    
-    
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    public String getCiudad() {
+        return ciudad;
+    }
+
+    public void setCiudad(String ciudad) {
+        this.ciudad = ciudad;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
+    }
     
 }

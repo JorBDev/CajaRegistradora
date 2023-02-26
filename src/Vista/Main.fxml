@@ -97,12 +97,20 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
+            <Button fx:id="btnPremios" mnemonicParsing="false" onAction="#actionEvent" prefWidth="177.0" style="-fx-background-color: ##E3E3E3; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #000;" text="Premios">
+               <font>
+                  <Font name="Cooper Black" size="20.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
          </children>
          <BorderPane.margin>
             <Insets />
          </BorderPane.margin>
          <padding>
-            <Insets top="70.0" />
+            <Insets top="50.0" />
          </padding>
          <cursor>
             <Cursor fx:constant="DEFAULT" />

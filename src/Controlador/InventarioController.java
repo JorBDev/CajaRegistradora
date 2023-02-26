@@ -224,14 +224,12 @@ public class InventarioController implements Initializable {
 
     @FXML
     private void regresar(MouseEvent event) {
-        System.out.println("Regresar desde Buscar producto");
         contenedorModificar.setVisible(false);
         limpiarFormulario();
     }
 
     @FXML
     private void regresarAdd(MouseEvent event) {
-        System.out.println("Regresar desde Agregar producto");
         contenedorAgregar.setVisible(false);
         limpiarFormulario();
     }

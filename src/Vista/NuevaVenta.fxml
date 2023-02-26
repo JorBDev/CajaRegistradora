@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TableColumn?>
@@ -13,37 +14,38 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" fx:id="vistaNuevaVenta" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.NuevaVentaController">
+<AnchorPane id="AnchorPane" fx:id="vistaNuevaVentaCliente" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.NuevaVentaController">
    <children>
       <SplitPane dividerPositions="0.9933628318584071" orientation="VERTICAL" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;">
          <items>
-            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="879.0" style="-fx-background-color: #E3E3E3;">
                <children>
-                  <Label alignment="CENTER" layoutX="27.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Referencia">
+                  <Label layoutX="343.0" layoutY="14.0" text="Nueva Venta">
                      <font>
-                        <Font name="System Bold" size="18.0" />
+                        <Font name="System Bold" size="32.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" layoutX="212.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Descripción">
+                  <Label alignment="CENTER" layoutX="128.0" layoutY="119.0" maxWidth="1.7976931348623157E308" text="Cedula Cliente">
                      <font>
-                        <Font name="System Bold" size="18.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" layoutX="385.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Cantidad">
+                  <Label alignment="CENTER" layoutX="537.0" layoutY="119.0" maxWidth="1.7976931348623157E308" text="Cedula Referido (Opcional)">
                      <font>
-                        <Font name="System Bold" size="18.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" layoutX="494.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Precio">
+                  <TextField fx:id="txtCedulaCliente" layoutX="128.0" layoutY="164.0" onKeyPressed="#buscarCedulaClienteEnter">
                      <font>
-                        <Font name="System Bold" size="18.0" />
+                        <Font size="15.0" />
                      </font>
-                  </Label>
-                  <TextField fx:id="txtReferencia" layoutX="27.0" layoutY="50.0" onKeyPressed="#buscarReferenciaEnter" prefHeight="25.0" prefWidth="131.0" />
-                  <TextField fx:id="txtDescripcion" disable="true" layoutX="212.0" layoutY="50.0" />
-                  <TextField fx:id="txtCantidad" alignment="CENTER" layoutX="385.0" layoutY="50.0" onKeyPressed="#txtCantidadEnter" prefHeight="25.0" prefWidth="83.0" />
-                  <TextField fx:id="txtPrecio" disable="true" layoutX="494.0" layoutY="50.0" prefWidth="149.0" />
-                  <ImageView fx:id="btnBuscarReferencia" fitHeight="36.0" fitWidth="27.0" layoutX="164.0" layoutY="49.0" onMouseClicked="#buscarReferencia" pickOnBounds="true" preserveRatio="true">
+                  </TextField>
+                  <TextField fx:id="txtCedulaReferido" layoutX="537.0" layoutY="162.0" onKeyPressed="#buscarCedulaReferidoEnter">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <ImageView fx:id="btnBuscarCedulaCliente" fitHeight="36.0" fitWidth="27.0" layoutX="325.0" layoutY="166.0" onMouseClicked="#buscarCedulaCliente" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../imagenes/buscar.png" />
                      </image>
@@ -51,106 +53,65 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </ImageView>
-                  <Button fx:id="btnAgregarProducto" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" layoutX="658.0" layoutY="49.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#agregarProducto" style="-fx-background-color: #40c057; -fx-border-radius: 5px;" text="Agregar" textFill="WHITE">
-                     <cursor>
-                        <Cursor fx:constant="HAND" />
-                     </cursor>
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                  </Button>
-                  <Button fx:id="btnEliminarProducto" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" layoutX="786.0" layoutY="84.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarProducto" style="-fx-background-color: #d64a2f; -fx-border-radius: 5px;" text="Eliminar" textFill="WHITE">
-                     <cursor>
-                        <Cursor fx:constant="HAND" />
-                     </cursor>
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                  </Button>
-                  <TableView fx:id="tablaFactura" layoutX="30.0" layoutY="109.0" prefHeight="253.0" prefWidth="819.0">
-                     <columns>
-                        <TableColumn fx:id="columnaReferencia" prefWidth="157.0" text="Referencia" />
-                        <TableColumn fx:id="columnaDescripcion" prefWidth="244.0" text="Descripción" />
-                        <TableColumn fx:id="columnaCantidad" prefWidth="120.0" text="Cantidad" />
-                        <TableColumn fx:id="columnaPrecioUnidad" prefWidth="140.0" text="Precio Unidad" />
-                        <TableColumn fx:id="columnaPrecioTotal" prefWidth="143.0" text="Precio Total" />
-                     </columns>
-                  </TableView>
-                  <Label alignment="CENTER" layoutX="27.0" layoutY="372.0" maxWidth="1.7976931348623157E308" text="Nombre Cliente">
-                     <font>
-                        <Font name="System Bold" size="17.0" />
-                     </font>
-                  </Label>
-                  <TextField fx:id="txtNombreCliente" disable="true" layoutX="164.0" layoutY="373.0" prefHeight="25.0" prefWidth="131.0" />
-                  <Label alignment="CENTER" layoutX="26.0" layoutY="406.0" maxWidth="1.7976931348623157E308" text="Total Cancelado">
-                     <font>
-                        <Font name="System Bold" size="17.0" />
-                     </font>
-                  </Label>
-                  <TextField fx:id="txtTotalCancelado" layoutX="164.0" layoutY="407.0" onKeyPressed="#crearFacturaEnter" prefHeight="25.0" prefWidth="131.0" />
-                  <Label alignment="CENTER" layoutX="643.0" layoutY="394.0" maxWidth="1.7976931348623157E308" text="Total a Pagar">
-                     <font>
-                        <Font name="System Bold" size="18.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="labelTotalPagar" layoutX="768.0" layoutY="395.0" text="0">
-                     <font>
-                        <Font name="System Bold" size="17.0" />
-                     </font>
-                  </Label>
-                  <ImageView fx:id="crearFactura" fitHeight="56.0" fitWidth="63.0" layoutX="433.0" layoutY="379.0" onMouseClicked="#crearFactura" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="btnBuscarCedulaReferido" fitHeight="36.0" fitWidth="27.0" layoutX="732.0" layoutY="164.0" onMouseClicked="#buscarCedulaReferido" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../imagenes/Print.png" />
+                        <Image url="@../imagenes/buscar.png" />
                      </image>
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </ImageView>
-                  <Label alignment="CENTER" layoutX="30.0" layoutY="83.0" maxWidth="1.7976931348623157E308" text="Cantidad Existente">
+                  <Label alignment="CENTER" layoutX="128.0" layoutY="207.0" maxWidth="1.7976931348623157E308" text="Nombre Cliente">
                      <font>
-                        <Font name="System Bold" size="18.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="txtCantidadExistente" alignment="CENTER" disable="true" layoutX="204.0" layoutY="83.0" onKeyPressed="#txtCantidadEnter" prefHeight="25.0" prefWidth="83.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #;">
+                  <TextField fx:id="txtNombreCliente" disable="true" layoutX="128.0" layoutY="237.0">
                      <font>
-                        <Font name="System Bold" size="12.0" />
+                        <Font size="15.0" />
                      </font>
                   </TextField>
-                  <Label layoutX="758.0" layoutY="395.0" text="\$">
+                  <Label alignment="CENTER" layoutX="537.0" layoutY="207.0" maxWidth="1.7976931348623157E308" text="Nombre Cliente Referido">
                      <font>
-                        <Font name="System Bold" size="17.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
+                  <TextField fx:id="txtNombreClienteReferido" disable="true" layoutX="537.0" layoutY="237.0">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Button fx:id="btnCrearNuevaVenta" layoutX="368.0" layoutY="315.0" mnemonicParsing="false" onAction="#actionEvent" style="-fx-background-color: transparent; -fx-border-radius: 10px; -fx-border-color: #000;" text="Crear Nueva Venta">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
                </children>
             </AnchorPane>
-            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="879.0">
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="879.0" style="-fx-background-color: #E3E3E3;">
                <children>
-                  <TextField fx:id="txtBuscarProducto" layoutX="215.0" layoutY="50.0" onKeyPressed="#buscarProductoEnter" prefHeight="25.0" prefWidth="195.0" />
-                  <TableView fx:id="tablaProductosBuscados" layoutX="15.0" layoutY="79.0" prefHeight="357.0" prefWidth="850.0">
+                  <TextField fx:id="txtBuscarCliente" layoutX="97.0" layoutY="50.0" onKeyPressed="#buscarClienteEnter" prefHeight="25.0" prefWidth="195.0" />
+                  <TableView fx:id="tablaClientesBuscados" layoutX="15.0" layoutY="79.0" prefHeight="357.0" prefWidth="850.0">
                      <columns>
-                        <TableColumn fx:id="columnaReferencia2" prefWidth="158.0" text="Referencia" />
-                        <TableColumn fx:id="columnaDescripcion2" prefWidth="250.0" text="Descripción" />
-                        <TableColumn fx:id="columnaCantidad2" prefWidth="125.0" text="Cantidad" />
-                        <TableColumn fx:id="columnaPrecio2" prefWidth="143.0" text="Precio" />
+                        <TableColumn fx:id="columnaNombre" prefWidth="215.0" text="Nombre" />
+                        <TableColumn fx:id="columnaCedula" prefWidth="193.0" text="Cedula" />
+                        <TableColumn fx:id="columnaPuntos" prefWidth="142.0" text="Puntos" />
                      </columns>
                   </TableView>
-                  <Label alignment="CENTER" layoutX="14.0" layoutY="49.0" maxWidth="1.7976931348623157E308" text="Nombre o Descripcion:">
+                  <Label alignment="CENTER" layoutX="15.0" layoutY="49.0" maxWidth="1.7976931348623157E308" text="Nombre:">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
                   </Label>
-                  <Label layoutX="287.0" layoutY="8.0" text="BUSCADOR DE PRODUCTOS">
+                  <Label layoutX="303.0" layoutY="6.0" text="BUSCADOR DE CLIENTES">
                      <font>
                         <Font name="System Bold" size="21.0" />
                      </font>
                   </Label>
-                  <ImageView fx:id="btnBuscarProducto" fitHeight="36.0" fitWidth="27.0" layoutX="412.0" layoutY="52.0" onMouseClicked="#buscarProducto" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="btnBuscarCliente" fitHeight="36.0" fitWidth="27.0" layoutX="303.0" layoutY="49.0" onMouseClicked="#buscarCliente" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../imagenes/buscar.png" />
                      </image>
@@ -162,5 +123,195 @@
             </AnchorPane>
          </items>
       </SplitPane>
+      <AnchorPane id="AnchorPane" fx:id="vistaNuevaVenta" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" visible="false">
+         <children>
+            <SplitPane dividerPositions="0.9933628318584071" orientation="VERTICAL" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;">
+               <items>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                     <children>
+                        <Label alignment="CENTER" layoutX="27.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Referencia">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="212.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Descripción">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="385.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Cantidad">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="494.0" layoutY="23.0" maxWidth="1.7976931348623157E308" text="Precio">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtReferencia" layoutX="27.0" layoutY="50.0" onKeyPressed="#buscarReferenciaEnter" prefHeight="25.0" prefWidth="131.0" />
+                        <TextField fx:id="txtDescripcion" disable="true" layoutX="212.0" layoutY="50.0" />
+                        <TextField fx:id="txtCantidad" alignment="CENTER" layoutX="385.0" layoutY="50.0" onKeyPressed="#txtCantidadEnter" prefHeight="25.0" prefWidth="83.0" />
+                        <TextField fx:id="txtPrecio" disable="true" layoutX="494.0" layoutY="50.0" prefWidth="149.0" />
+                        <ImageView fx:id="btnBuscarReferencia" fitHeight="36.0" fitWidth="27.0" layoutX="164.0" layoutY="49.0" onMouseClicked="#buscarReferencia" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../imagenes/buscar.png" />
+                           </image>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </ImageView>
+                        <Button fx:id="btnAgregarProducto" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" layoutX="658.0" layoutY="49.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#agregarProducto" style="-fx-background-color: #40c057; -fx-border-radius: 5px;" text="Agregar" textFill="WHITE">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                        </Button>
+                        <Button fx:id="btnEliminarProducto" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" layoutX="786.0" layoutY="84.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarProducto" style="-fx-background-color: #d64a2f; -fx-border-radius: 5px;" text="Eliminar" textFill="WHITE">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                        </Button>
+                        <TableView fx:id="tablaFactura" layoutX="30.0" layoutY="109.0" prefHeight="253.0" prefWidth="819.0">
+                           <columns>
+                              <TableColumn fx:id="columnaReferencia" prefWidth="157.0" text="Referencia" />
+                              <TableColumn fx:id="columnaDescripcion" prefWidth="244.0" text="Descripción" />
+                              <TableColumn fx:id="columnaCantidad" prefWidth="120.0" text="Cantidad" />
+                              <TableColumn fx:id="columnaPrecioUnidad" prefWidth="140.0" text="Precio Unidad" />
+                              <TableColumn fx:id="columnaPrecioTotal" prefWidth="143.0" text="Precio Total" />
+                           </columns>
+                        </TableView>
+                        <Label alignment="CENTER" layoutX="27.0" layoutY="372.0" maxWidth="1.7976931348623157E308" text="Nombre Cliente">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtNombreCliente1" disable="true" layoutX="164.0" layoutY="373.0" prefHeight="25.0" prefWidth="131.0" />
+                        <Label alignment="CENTER" layoutX="26.0" layoutY="406.0" maxWidth="1.7976931348623157E308" text="Total Cancelado">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtTotalCancelado" layoutX="164.0" layoutY="407.0" onKeyPressed="#crearFacturaEnter" prefHeight="25.0" prefWidth="131.0" />
+                        <Label alignment="CENTER" layoutX="643.0" layoutY="420.0" maxWidth="1.7976931348623157E308" text="Total Neto:">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="labelTotalPagar" layoutX="754.0" layoutY="418.0" text="0">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <ImageView fx:id="crearFactura" fitHeight="56.0" fitWidth="63.0" layoutX="440.0" layoutY="378.0" onMouseClicked="#crearFactura" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../imagenes/Print.png" />
+                           </image>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </ImageView>
+                        <Label alignment="CENTER" layoutX="30.0" layoutY="83.0" maxWidth="1.7976931348623157E308" text="Cantidad Existente">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtCantidadExistente" alignment="CENTER" disable="true" layoutX="204.0" layoutY="83.0" onKeyPressed="#txtCantidadEnter" prefHeight="25.0" prefWidth="83.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #;">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </TextField>
+                        <Label layoutX="744.0" layoutY="418.0" text="\$">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="643.0" layoutY="395.0" maxWidth="1.7976931348623157E308" text="Iva 19%:">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="643.0" layoutY="373.0" maxWidth="1.7976931348623157E308" text="Total Bruto:">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="labelIva" layoutX="754.0" layoutY="393.0" text="0">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="744.0" layoutY="393.0" text="\$">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="labelTotal" layoutX="754.0" layoutY="371.0" text="0">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="744.0" layoutY="371.0" text="\$">
+                           <font>
+                              <Font name="System Bold" size="17.0" />
+                           </font>
+                        </Label>
+                        <CheckBox fx:id="checkIva" layoutX="712.0" layoutY="397.0" mnemonicParsing="false" onAction="#onCheckIva" />
+                        <ImageView fitHeight="47.0" fitWidth="53.0" layoutX="802.0" layoutY="13.0" onMouseClicked="#onAtrasNuevaVenta" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../imagenes/back.png" />
+                           </image>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="879.0">
+                     <children>
+                        <TextField fx:id="txtBuscarProducto" layoutX="215.0" layoutY="50.0" onKeyPressed="#buscarProductoEnter" prefHeight="25.0" prefWidth="195.0" />
+                        <TableView fx:id="tablaProductosBuscados" layoutX="15.0" layoutY="79.0" prefHeight="357.0" prefWidth="850.0">
+                           <columns>
+                              <TableColumn fx:id="columnaReferencia2" prefWidth="158.0" text="Referencia" />
+                              <TableColumn fx:id="columnaDescripcion2" prefWidth="250.0" text="Descripción" />
+                              <TableColumn fx:id="columnaCantidad2" prefWidth="125.0" text="Cantidad" />
+                              <TableColumn fx:id="columnaPrecio2" prefWidth="143.0" text="Precio" />
+                           </columns>
+                        </TableView>
+                        <Label alignment="CENTER" layoutX="14.0" layoutY="49.0" maxWidth="1.7976931348623157E308" text="Nombre o Descripcion:">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="287.0" layoutY="8.0" text="BUSCADOR DE PRODUCTOS">
+                           <font>
+                              <Font name="System Bold" size="21.0" />
+                           </font>
+                        </Label>
+                        <ImageView fx:id="btnBuscarProducto" fitHeight="36.0" fitWidth="27.0" layoutX="412.0" layoutY="52.0" onMouseClicked="#buscarProducto" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../imagenes/buscar.png" />
+                           </image>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+               </items>
+            </SplitPane>
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>

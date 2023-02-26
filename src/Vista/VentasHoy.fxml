@@ -16,9 +16,11 @@
                <children>
                   <TableView fx:id="tablaVentas" prefHeight="454.0" prefWidth="639.0">
                     <columns>
-                      <TableColumn fx:id="columnaCliente" prefWidth="209.0" text="Cliente" />
-                      <TableColumn fx:id="columnaVendedor" prefWidth="252.0" text="Vendedor" />
-                        <TableColumn fx:id="columnaTotal" prefWidth="163.0" text="Total" />
+                        <TableColumn fx:id="columnaCedula" prefWidth="109.0" text="Cedula Cliente" />
+                      <TableColumn fx:id="columnaCliente" prefWidth="155.0" text="Cliente" />
+                      <TableColumn fx:id="columnaVendedor" prefWidth="122.0" text="Vendedor" />
+                        <TableColumn fx:id="columnaTotal" prefWidth="133.0" text="Total" />
+                        <TableColumn fx:id="columnaFecha" prefWidth="119.0" text="Fecha" />
                     </columns>
                   </TableView>
                </children>
@@ -42,13 +44,13 @@
             </AnchorPane>
         </items>
       </SplitPane>
-      <Label layoutX="657.0" layoutY="410.0" text="Total Día:">
+      <Label layoutX="657.0" layoutY="410.0" text="Total">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <DatePicker fx:id="fecha" layoutX="657.0" layoutY="118.0" onAction="#fecha" prefHeight="25.0" prefWidth="194.0" />
-      <Label fx:id="labelTotalDia" layoutX="768.0" layoutY="412.0" text="0">
+      <DatePicker fx:id="fecha" layoutX="657.0" layoutY="114.0" onAction="#fecha" prefHeight="25.0" prefWidth="194.0" />
+      <Label fx:id="labelTotalDia" layoutX="727.0" layoutY="412.0" text="0">
          <font>
             <Font name="System Bold" size="17.0" />
          </font>
@@ -63,9 +65,15 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="758.0" layoutY="412.0" text="\$">
+      <Label layoutX="717.0" layoutY="412.0" text="\$">
          <font>
             <Font name="System Bold" size="17.0" />
+         </font>
+      </Label>
+      <DatePicker fx:id="fechaFin" layoutX="657.0" layoutY="194.0" onAction="#fechaFin" prefHeight="25.0" prefWidth="194.0" />
+      <Label layoutX="657.0" layoutY="158.0" text="Fecha Fin">
+         <font>
+            <Font name="System Bold" size="20.0" />
          </font>
       </Label>
    </children>
