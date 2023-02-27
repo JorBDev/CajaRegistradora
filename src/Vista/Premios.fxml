@@ -4,6 +4,7 @@
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
@@ -34,12 +35,70 @@
             </TableView>
             <AnchorPane prefHeight="200.0" prefWidth="336.0" style="-fx-background-color: #E3E3E3;" GridPane.columnIndex="1">
                <children>
-                  <Label layoutX="127.0" layoutY="73.0" text="PREMIOS">
+                  <Label layoutX="130.0" layoutY="22.0" text="PREMIOS">
                      <font>
                         <Font name="System Bold" size="21.0" />
                      </font>
                   </Label>
-                  <Button fx:id="btnAgregarPremio" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" layoutX="100.0" layoutY="209.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actionEvent" prefHeight="37.0" prefWidth="147.0" style="-fx-background-color: #9BD62F; -fx-border-radius: 5px;" text="Agregar Premio" textFill="WHITE">
+                  <Button fx:id="btnAgregarPremio" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" layoutX="19.0" layoutY="87.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actionEvent" prefHeight="37.0" prefWidth="150.0" style="-fx-background-color: #9BD62F; -fx-border-radius: 5px;" text="Agregar Premio" textFill="WHITE">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </Button>
+                  <Separator layoutX="1.0" layoutY="145.0" prefHeight="1.0" prefWidth="346.0" />
+                  <Label layoutX="84.0" layoutY="154.0" text="CANJEAR PREMIO">
+                     <font>
+                        <Font name="System Bold" size="21.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" layoutX="27.0" layoutY="208.0" maxWidth="1.7976931348623157E308" text="Cedula">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtCedula" layoutX="124.0" layoutY="205.0" onKeyPressed="#buscarCedulaEnter" prefHeight="30.0" prefWidth="173.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </TextField>
+                  <Label alignment="CENTER" layoutX="27.0" layoutY="251.0" maxWidth="1.7976931348623157E308" text="Nombre">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtNombre" disable="true" layoutX="125.0" layoutY="249.0" prefHeight="30.0" prefWidth="173.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </TextField>
+                  <Button fx:id="btnBuscarProducto" alignment="CENTER" contentDisplay="RIGHT" disable="true" graphicTextGap="50.0" layoutX="180.0" layoutY="87.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actionEvent" prefHeight="37.0" prefWidth="150.0" style="-fx-background-color: #527FE3; -fx-border-radius: 5px;" text="Modificar Producto" textFill="WHITE">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </Button>
+                  <Label alignment="CENTER" layoutX="27.0" layoutY="287.0" maxWidth="1.7976931348623157E308" text="Puntos">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtPuntos" disable="true" layoutX="125.0" layoutY="285.0" prefHeight="30.0" prefWidth="173.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </TextField>
+                  <Button fx:id="btnReclamarPremio" alignment="CENTER" contentDisplay="RIGHT" disable="true" graphicTextGap="50.0" layoutX="97.0" layoutY="390.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onReclamarPremio" prefHeight="37.0" prefWidth="159.0" style="-fx-background-color: #527FE3; -fx-border-radius: 5px;" text="Reclamar Premio" textFill="WHITE">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
@@ -50,6 +109,24 @@
                         <Insets />
                      </opaqueInsets>
                   </Button>
+                  <Label alignment="CENTER" layoutX="27.0" layoutY="341.0" maxWidth="1.7976931348623157E308" text="Premio">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtPremioReclamar" disable="true" layoutX="125.0" layoutY="339.0" prefHeight="30.0" prefWidth="173.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </TextField>
+                  <ImageView fx:id="btnBuscar" fitHeight="37.0" fitWidth="39.0" layoutX="298.0" layoutY="202.0" onMouseClicked="#buscarCedula" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/buscar.png" />
+                     </image>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </ImageView>
                   <AnchorPane fx:id="contenedorModificar" prefHeight="454.0" prefWidth="346.0" style="-fx-background-color: #E3E3E3;" visible="false">
                      <children>
                         <Label layoutX="35.0" layoutY="70.0" text="MOFICAR/BORRAR PREMIO">
