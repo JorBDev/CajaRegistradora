@@ -15,17 +15,16 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import javax.swing.JOptionPane;
 
 /**
  * FXML Controller class
@@ -34,8 +33,6 @@ import javax.swing.JOptionPane;
  */
 public class ClientesController implements Initializable {
 
-    @FXML
-    private AnchorPane vistaClientes;
     @FXML
     private TableView<Cliente> tablaClientes;
     @FXML
@@ -55,11 +52,7 @@ public class ClientesController implements Initializable {
     @FXML
     private Button btnEliminar;
     @FXML
-    private ImageView btnBuscar;
-    @FXML
     private Button btnActualizar;
-    @FXML
-    private ImageView btnRegresar;
     @FXML
     private AnchorPane contenedorAgregar;
     @FXML
@@ -67,11 +60,11 @@ public class ClientesController implements Initializable {
     @FXML
     private Button btnAgregar;
     @FXML
-    private ImageView btnRegresarAgg;
-    @FXML
     private TableColumn<Cliente, String> columnaCedula;
     @FXML
     private TableColumn<Cliente, Float> columnaPuntos;
+    @FXML
+    private TableColumn<Cliente, String> columnaCorreo;
     @FXML
     private TextField txtCedula;
     @FXML
@@ -81,7 +74,7 @@ public class ClientesController implements Initializable {
     @FXML
     private TextField txtCiudad;
     @FXML
-    private TextField txtDireccion;
+    private TextField txtBarrio;
     @FXML
     private TextField txtTelefono;
     @FXML
@@ -89,10 +82,16 @@ public class ClientesController implements Initializable {
     @FXML
     private TextField txtCiudadAgg;
     @FXML
-    private TextField txtDireccionAgg;
+    private TextField txtBarrioAgg;
+    @FXML
+    private TextField txtCorreo;
+    @FXML
+    private TextField txtCorreoAgg;
+    
     
     ObservableList<Cliente> clientes;
     private int posicionClienteEnTabla;
+    
 
     /**
      * Initializes the controller class.
@@ -109,6 +108,7 @@ public class ClientesController implements Initializable {
     private void inicializarTablaClientes() {
         columnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         columnaCedula.setCellValueFactory(new PropertyValueFactory<>("cedula"));
+        columnaCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         columnaTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));        
         columnaPuntos.setCellValueFactory(new PropertyValueFactory<>("puntos"));
         
@@ -168,14 +168,14 @@ public class ClientesController implements Initializable {
     
     private void ponerDatosTextFields(Cliente cliente) {
         if (cliente != null) {
-            System.out.println("posicionclienteEnTabla "+posicionClienteEnTabla);
             // Pongo los textFields con los datos correspondientes
             txtNombre.setText(cliente.getNombre());
             txtCedula.setText(cliente.getCedula());
+            txtCorreo.setText(cliente.getCorreo());
             txtPuntos.setText(cliente.getPuntos()+"");
             txtTelefono.setText(cliente.getTelefono());
             txtCiudad.setText(cliente.getCiudad());
-            txtDireccion.setText(cliente.getDireccion());
+            txtBarrio.setText(cliente.getBarrio());
         }else {
             limpiarFormulario();
         }
@@ -188,23 +188,23 @@ public class ClientesController implements Initializable {
         txtPuntos.setText("");
         txtTelefono.setText("");
         txtCiudad.setText("");
-        txtDireccion.setText("");
+        txtBarrio.setText("");
+        txtCorreo.setText("");
         
         txtNombreAgg.setText("");
         txtCedulaAgg.setText("");
         txtTelefonoAgg.setText("");
         txtCiudadAgg.setText("");
-        txtDireccionAgg.setText("");
+        txtBarrioAgg.setText("");
+        txtCorreoAgg.setText("");
     }
 
     @FXML
     private void actionEvent(ActionEvent event) {
         Object evt = event.getSource();
         if(evt.equals(btnBuscarCliente)){
-            System.out.println("Buscar cliente");
             contenedorModificar.setVisible(true);
         }else if(evt.equals(btnAgregarCliente)){
-            System.out.println("Agregar cliente");
             contenedorAgregar.setVisible(true);
         }
     }
@@ -229,14 +229,12 @@ public class ClientesController implements Initializable {
     
     @FXML
     private void regresar(MouseEvent event) {
-        System.out.println("Regresar desde Buscar cliente");
         contenedorModificar.setVisible(false);
         limpiarFormulario();
     }
 
     @FXML
     private void regresarAdd(MouseEvent event) {
-        System.out.println("Regresar desde Agregar cliente");
         contenedorAgregar.setVisible(false);
         limpiarFormulario();
     }
@@ -247,8 +245,13 @@ public class ClientesController implements Initializable {
         ClienteDAO consulta = new ClienteDAO();
         
         if(evt.equals(btnAgregar)){
-            if(txtNombreAgg.getText().isEmpty() || txtCedulaAgg.getText().isEmpty() || txtTelefonoAgg.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ninguno de los 3 primeros campos vacíos");
+            if(txtNombreAgg.getText().isEmpty() || txtCedulaAgg.getText().isEmpty() 
+                    || txtTelefonoAgg.getText().isEmpty() || txtCorreoAgg.getText().isEmpty()){
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("No puede haber ninguno de los 4 primeros campos vacíos");
+                alert.showAndWait();
                 return;
             }
             
@@ -257,7 +260,8 @@ public class ClientesController implements Initializable {
             cliente.setCedula(txtCedulaAgg.getText());
             cliente.setTelefono(txtTelefonoAgg.getText());
             cliente.setCiudad(txtCiudadAgg.getText());
-            cliente.setDireccion(txtDireccionAgg.getText());
+            cliente.setBarrio(txtBarrioAgg.getText());
+            cliente.setCorreo(txtCorreoAgg.getText());
             
             if(consulta.registrar(cliente)){
                 clientes.add(cliente);
@@ -265,10 +269,13 @@ public class ClientesController implements Initializable {
             }
             
         }else{
-            System.out.println("Prueba: "+txtNombre.getText() + txtCedula.getText() + txtPuntos.getText()+ txtTelefono.getText());
             if(txtNombre.getText().isEmpty() || txtCedula.getText().isEmpty() || txtPuntos.getText().isEmpty()
-                     || txtTelefono.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ningun de los primeros 4 campos vacíos");
+                    || txtTelefono.getText().isEmpty() || txtCorreo.getText().isEmpty()){
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("No puede haber ningun de los primeros 5 campos vacíos");
+                alert.showAndWait();
                 return;
             }
             if(posicionClienteEnTabla == -1)return;
@@ -279,7 +286,8 @@ public class ClientesController implements Initializable {
             cliente.setPuntos(Float.parseFloat(txtPuntos.getText()));
             cliente.setTelefono(txtTelefono.getText());
             cliente.setCiudad(txtCiudad.getText());
-            cliente.setDireccion(txtDireccion.getText());
+            cliente.setBarrio(txtBarrio.getText());
+            cliente.setCorreo(txtCorreo.getText());
         
             if(evt.equals(btnActualizar)){
                 if(consulta.modificar(cliente)){

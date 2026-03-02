@@ -8,8 +8,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.JTextArea;
 
 /**
  *
@@ -50,9 +48,6 @@ public class VentaDAO extends Conexion{
             ps.setDate(4, v.getFecha());
             ps.setInt(5,v.getNumero());
             ps.setFloat(6, v.getImpuestos());
-            
-            System.out.println("query: "+sql);
-            System.out.println("paremtros: "+ps.getParameterMetaData());
             ps.execute();
         } catch (SQLException e) {
             System.out.println(e.toString());
@@ -128,7 +123,7 @@ public class VentaDAO extends Conexion{
     
     public List listarVentas(Date fecha){
        List<VentasHoy> ListaVenta = new ArrayList();
-       String sql = "SELECT v.id, c.cedula, c.nombre as cliente, u.nombre as vendedor, v.total, v.fecha FROM venta v "
+       String sql = "SELECT v.id, v.numero, c.cedula, c.nombre as cliente, u.nombre as vendedor, v.total, v.fecha FROM venta v "
                + "INNER JOIN usuario u on v.id_vendedor = u.id INNER JOIN cliente c on v.id_cliente = c.id WHERE v.fecha = ?";
        try {
            con = cn.getConexion();
@@ -138,6 +133,7 @@ public class VentaDAO extends Conexion{
            while (rs.next()) {               
                VentasHoy vent = new VentasHoy();
                vent.setId(rs.getInt("id"));
+               vent.setNumeroFactura(rs.getString("numero"));
                vent.setCedula(rs.getString("cedula"));
                vent.setCliente(rs.getString("cliente"));
                vent.setVendedor(rs.getString("vendedor"));
@@ -153,7 +149,7 @@ public class VentaDAO extends Conexion{
     
     public List listarVentas(Date fecha, Date fechaFin){
        List<VentasHoy> ListaVenta = new ArrayList();
-       String sql = "SELECT v.id, c.cedula, c.nombre as cliente, u.nombre as vendedor, v.total, v.fecha FROM venta v "
+       String sql = "SELECT v.id, v.numero, c.cedula, c.nombre as cliente, u.nombre as vendedor, v.total, v.fecha FROM venta v "
                + "INNER JOIN usuario u on v.id_vendedor = u.id INNER JOIN cliente c on v.id_cliente = c.id WHERE v.fecha BETWEEN ? AND ?";
        try {
            con = cn.getConexion();
@@ -164,6 +160,7 @@ public class VentaDAO extends Conexion{
            while (rs.next()) {               
                VentasHoy vent = new VentasHoy();
                vent.setId(rs.getInt("id"));
+               vent.setNumeroFactura(rs.getString("numero"));
                vent.setCedula(rs.getString("cedula"));
                vent.setCliente(rs.getString("cliente"));
                vent.setVendedor(rs.getString("vendedor"));
@@ -201,29 +198,9 @@ public class VentaDAO extends Conexion{
     public void imprimir(Cliente cliente, String vendedor,String fecha, String fechaVencimiento, int numeroFactura, List<Producto> productosFactura, float iva, float total) {
         //java.util.Date d = new java.util.Date();
         //java.sql.Date fecha = new java.sql.Date(d.getTime());
-        System.out.println("imprimir;"+cliente.getNombre());
+
         Factura factura = new Factura(cliente,vendedor, fecha, fechaVencimiento, numeroFactura, productosFactura, iva, total);
         factura.crearFactura();
-        
-        //parametros: Cliente cliente, String vendedor, Float totalPagar, Float totalCancelado, List<Producto> productosFactura
-        /*String descripcion = "\n\n";  
-        descripcion += "\tTIENDA NISSA | NIT: 73007676\t\n";
-        descripcion += "\tCALLE: CR32-71\n";
-        descripcion += "\tTELEFONO: 3235858142\n";
-        descripcion += "\tWHATSAPP: 3001533927\n";
-        descripcion += "\tFECHA: "+fecha+"\n";
-        descripcion += "--------------------------------------------------------------------------------------\n";
-        descripcion += "UNIDAD \tDESCRIPCION  \tVALOR\n";
-        for(Producto p: productosFactura){
-            descripcion += p.getCantidad()+"\t"+p.getNombre()+"  \t\t"+p.getPrecio()+"\n";
-        }
-        descripcion += "--------------------------------------------------------------------------------------\n";
-        descripcion += "\t\t\tTotal: "+totalPagar+"\n";
-        descripcion += "Cancelado: "+totalCancelado+"\tDevuelto: "+(totalCancelado - totalPagar)+"\n\n";
-        descripcion += "Cliente: "+cliente+"\n";
-        descripcion += "Vendedor: "+vendedor+"\n";
-        
-        JOptionPane.showMessageDialog(null, new JTextArea(descripcion),"Factura", JOptionPane.PLAIN_MESSAGE);*/
     }
     
     // Consulta del contador de factura:

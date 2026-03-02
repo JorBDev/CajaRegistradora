@@ -16,7 +16,6 @@ import java.net.URL;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
-import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -32,13 +31,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
-import javax.swing.JOptionPane;
 
 /**
  * FXML Controller class
@@ -53,8 +49,6 @@ public class NuevaVentaController implements Initializable {
     private TextField txtCantidad;
     @FXML
     private TextField txtCantidadExistente;
-    @FXML
-    private ImageView btnBuscarReferencia;
     @FXML
     private TextField txtDescripcion;
     @FXML
@@ -72,13 +66,9 @@ public class NuevaVentaController implements Initializable {
     @FXML
     private Label labelTotalPagar;
     @FXML
-    private ImageView crearFactura;
-    @FXML
     private TextField txtBuscarProducto;
     @FXML
     private TableView<Producto> tablaProductosBuscados;
-    @FXML
-    private ImageView btnBuscarProducto;
     @FXML
     private TableColumn<Producto, String> columnaReferencia;
     @FXML
@@ -100,15 +90,9 @@ public class NuevaVentaController implements Initializable {
     @FXML
     AnchorPane vistaNuevaVenta;
     @FXML
-    private AnchorPane vistaNuevaVentaCliente;
-    @FXML
     private TextField txtCedulaCliente;
     @FXML
     private TextField txtCedulaReferido;
-    @FXML
-    private ImageView btnBuscarCedulaCliente;
-    @FXML
-    private ImageView btnBuscarCedulaReferido;
     @FXML
     private TextField txtNombreClienteReferido;
     @FXML
@@ -124,8 +108,6 @@ public class NuevaVentaController implements Initializable {
     @FXML
     private TableView<Cliente> tablaClientesBuscados;
     @FXML
-    private ImageView btnBuscarCliente;
-    @FXML
     private TextField txtNombreCliente1;
     @FXML
     private Label labelIva;
@@ -140,8 +122,6 @@ public class NuevaVentaController implements Initializable {
     private Cliente cReferido = null;
 
     private Usuario usuario;
-    
-    
     
     public void setUsuario(Usuario usuario){
         this.usuario = usuario;
@@ -222,7 +202,11 @@ public class NuevaVentaController implements Initializable {
             final int indiceProducto = indiceProducto();
             if(indiceProducto != -1){
                 if(productosFactura.get(indiceProducto).getCantidad() == p.getCantidad()){
-                    JOptionPane.showMessageDialog(null, "Este producto no tiene unidades disponibles");
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Información");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Este producto no tiene unidades disponibles");
+                    alert.showAndWait();
                 }
             }
             
@@ -299,14 +283,24 @@ public class NuevaVentaController implements Initializable {
                     txtReferencia.setText("");
                     limpiarFormulario();
                 }else{
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Información");
+                    alert.setHeaderText(null);
+                    
                     if(txtCantidadExistente.getText().equals("0")){
-                        JOptionPane.showMessageDialog(null, "No Hay Más Unidades Disponibles");
+                        alert.setContentText("No hay más unidades disponibles");
+                        alert.showAndWait();
                     }else{
-                        JOptionPane.showMessageDialog(null, "Cantidad Mayor a la Existente");
+                        alert.setContentText("Cantidad mayor a la existente");
+                        alert.showAndWait();
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null, "La Cantidad Tiene Que Ser Mayor a 0");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("La cantidad tiene que ser mayor a 0");
+                alert.showAndWait();
             }
         }
     }
@@ -349,7 +343,11 @@ public class NuevaVentaController implements Initializable {
             limpiarFormulario();
             totalPagar();
         }else{
-            JOptionPane.showMessageDialog(null, "Seleccione un producto");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Seleccione un producto");
+            alert.showAndWait();
         }
     }
 
@@ -402,13 +400,19 @@ public class NuevaVentaController implements Initializable {
     }
     
     private void crearFactura(){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Información");
+        alert.setHeaderText(null);
+        
         if(productosFactura.size() == 0) {
-            JOptionPane.showMessageDialog(null, "No Hay Productos Agregados");
+            alert.setContentText("No hay productos agregados");
+            alert.showAndWait();
             return;
         }
         Float totalCancelado = null;
         if(txtTotalCancelado.getText().equals("")){
-            JOptionPane.showMessageDialog(null, "El Campo Total Cancelado no Puede ir Vacío");
+                alert.setContentText("El campo (total cancelado) no puede ir vacío");
+            alert.showAndWait();
             return;
         }else{
             
@@ -416,10 +420,12 @@ public class NuevaVentaController implements Initializable {
             Float totalPagar = Float.valueOf(convertirFloat(labelTotalPagar.getText()));
             
             if(totalCancelado < totalPagar){
-                JOptionPane.showMessageDialog(null, "El Total a Cancelar no Puede Ser Menor al Total a Pagar");
+                alert.setContentText("El total a cancelar no puede ser menor al total a pagar");
+                alert.showAndWait();
                 return;
-            }else {
-                JOptionPane.showMessageDialog(null, "El Devuelto es: "+(totalCancelado - totalPagar));
+            }else {                
+                alert.setContentText("El devuelto es: "+String.format("%,.2f",(totalCancelado - totalPagar)));
+                alert.showAndWait();
             }
         }
         
@@ -470,13 +476,8 @@ public class NuevaVentaController implements Initializable {
         
         java.util.Date d = new java.util.Date();
         java.sql.Date fecha = new java.sql.Date(d.getTime());
-        
-        System.out.println("nombre cliente: "+c.getNombre());
-        System.out.println("telefono cliente: "+c.getTelefono());
 
         vDao.imprimir(c, vendedor, fecha+"", fecha+"",numeroFactura, productosFactura, iva, total);
-        //int cliente = Integer.parseInt(txtIdCV.getText());
-        //vdao.pdfV(id, cliente, Totalpagar, LabelVendedor.getText());
     }
     
     private void actualizarCantidad() {
@@ -492,11 +493,8 @@ public class NuevaVentaController implements Initializable {
     }
     
     private void añadirPuntosReferido(float total) {
-        System.out.println("Agregamos puntos");
-        System.out.println((cReferido == null ? "cR es null":"Cr no es null"));
         if(cReferido == null)
             return;
-        System.out.println("Agregando puntos a "+cReferido.getNombre());
         
         float puntosReferido = cReferido.getPuntos();
         if(total >= 180000 && total <= 300000)
@@ -569,7 +567,11 @@ public class NuevaVentaController implements Initializable {
         Object evt = event.getSource();
         if(evt.equals(btnCrearNuevaVenta)){
             if(txtNombreCliente.getText().equals("")){
-                JOptionPane.showMessageDialog(null, "Por favor, ingrese un cliente");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("Por favor, ingrese un cliente");
+                alert.showAndWait();
                 return;
             }
             
@@ -581,7 +583,6 @@ public class NuevaVentaController implements Initializable {
                     alert.setTitle("Información");
                     alert.setHeaderText(null);
                     alert.setContentText("El referido no puede ser el mismo cliente");
-
                     alert.showAndWait();
                     // Limpiar campo de referido y objeto.
                     txtCedulaReferido.setText("");
@@ -603,7 +604,6 @@ public class NuevaVentaController implements Initializable {
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() != botonSi){
                     // El usuario presionó el botón no o cerró la alerta
-                    System.out.println("el trabajo no es completo");
                     cReferido = null;
                 }
             }
@@ -637,7 +637,7 @@ public class NuevaVentaController implements Initializable {
         String cedula = txtCedulaReferido.getText();
         if(!cedula.equals("")){
             cReferido = new ClienteDAO().buscar(cedula);
-            if(c == null)
+            if(cReferido == null)
                 return;
             txtNombreClienteReferido.setText(cReferido.getNombre());
         }

@@ -1,13 +1,22 @@
 
 package Modelo;
 
+import Controlador.InventarioController;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
-import javax.swing.JOptionPane;
+import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.scene.control.Alert;
 
 /**
  *
@@ -27,7 +36,11 @@ public class ProductoDAO extends Conexion{
             ps.setInt(4, p.getCantidad());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Producto Agregado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Producto Agregado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);
@@ -50,7 +63,11 @@ public class ProductoDAO extends Conexion{
             ps.setInt(5, p.getId());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Producto Modificado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Producto Modificado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);
@@ -68,7 +85,11 @@ public class ProductoDAO extends Conexion{
             ps.setInt(1, p.getId());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Producto Eliminado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Producto Eliminado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);
@@ -98,7 +119,11 @@ public class ProductoDAO extends Conexion{
                 return p;
             }
             con.close();
-            JOptionPane.showMessageDialog(null, "Referencia Erronea");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Referencia Erronea");
+            alert.showAndWait();
             return null;
         }catch(SQLException e){
             System.err.println(e);
@@ -159,4 +184,51 @@ public class ProductoDAO extends Conexion{
        return Lista;
    }
     
+    
+   // =========== METODO PARA LISTAR LOS PRODUCTOS
+    public boolean ExportarProductos(){
+        // Cargar el archivo de texto
+        File ruta = new File("resources/ruta.txt");
+        Scanner scanner;
+        try {
+            scanner = new Scanner(ruta);
+            String rutaArchivo="";
+            while (scanner.hasNextLine()) {
+                rutaArchivo = scanner.nextLine();
+            }
+            PreparedStatement ps = null;
+            Connection con = getConexion();
+            Date fechaHoraActual = new Date();
+            SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd_HH-mm");
+            String fechaHoraFormato = formato.format(fechaHoraActual);
+            String rutaMasNombre = rutaArchivo+"Inventario_"+fechaHoraFormato+".csv";
+            String sql = "SELECT 'Nombre','Referencia','Precio','Cantidad' "
+                    + "UNION ALL SELECT nombre, referencia, precio, cantidad "
+                    + "INTO OUTFILE '"+rutaMasNombre+"' "
+                    + "FIELDS TERMINATED BY ';' ENCLOSED BY '' LINES TERMINATED BY '\\r\\n' FROM producto;";
+            try{
+                 ps = con.prepareStatement(sql);
+                 ps.execute();
+                 con.close();
+                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                 alert.setTitle("Información");
+                 alert.setHeaderText(null);
+                 alert.setContentText("Inventario exportado correctamente");
+                 alert.showAndWait();
+                 return true;
+             }catch(SQLException e){
+                 System.err.println(e);
+                 return false;
+             }
+            
+        } catch (FileNotFoundException ex) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Ruta no econtrada");
+            alert.showAndWait();
+            Logger.getLogger(InventarioController.class.getName()).log(Level.SEVERE, null, ex);
+       }
+       return false;
+   }
 }

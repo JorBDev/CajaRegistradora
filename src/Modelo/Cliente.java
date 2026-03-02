@@ -15,28 +15,29 @@ public class Cliente {
     private float puntos;
     private String telefono;
     private String ciudad;
-    private String direccion;
+    private String barrio;
+    private String correo;
 
     public Cliente() {
     }
 
-    public Cliente(String nombre, String cedula, float puntos, String telefono, String ciudad, String direccion) {
+    public Cliente(String nombre, String cedula, float puntos, String telefono, String ciudad, String barrio, String correo) {
         this.nombre = nombre;
         this.cedula = cedula;
         this.puntos = puntos;
         this.telefono = telefono;
         this.ciudad = ciudad;
-        this.direccion = direccion;
+        this.barrio = barrio;
     }
 
-    public Cliente(int id, String nombre, String cedula, float puntos, String telefono, String ciudad, String direccion) {
+    public Cliente(int id, String nombre, String cedula, float puntos, String telefono, String ciudad, String barrio, String correo) {
         this.id = id;
         this.nombre = nombre;
         this.cedula = cedula;
         this.puntos = puntos;
         this.telefono = telefono;
         this.ciudad = ciudad;
-        this.direccion = direccion;
+        this.barrio = barrio;
     }
     
     public int getId() {
@@ -86,12 +87,29 @@ public class Cliente {
         this.ciudad = ciudad;
     }
 
-    public String getDireccion() {
-        return direccion;
+    public String getbarrio() {
+        return barrio;
     }
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
+    public void setbarrio(String barrio) {
+        this.barrio = barrio;
     }
+
+    public String getBarrio() {
+        return barrio;
+    }
+
+    public void setBarrio(String barrio) {
+        this.barrio = barrio;
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+    
     
 }

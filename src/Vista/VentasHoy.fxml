@@ -16,11 +16,12 @@
                <children>
                   <TableView fx:id="tablaVentas" prefHeight="454.0" prefWidth="639.0">
                     <columns>
-                        <TableColumn fx:id="columnaCedula" prefWidth="109.0" text="Cedula Cliente" />
-                      <TableColumn fx:id="columnaCliente" prefWidth="155.0" text="Cliente" />
-                      <TableColumn fx:id="columnaVendedor" prefWidth="122.0" text="Vendedor" />
-                        <TableColumn fx:id="columnaTotal" prefWidth="133.0" text="Total" />
-                        <TableColumn fx:id="columnaFecha" prefWidth="119.0" text="Fecha" />
+                        <TableColumn fx:id="columnaNumero" prefWidth="67.0" text="# Factura" />
+                        <TableColumn fx:id="columnaCedula" prefWidth="101.0" text="Cedula Cliente" />
+                      <TableColumn fx:id="columnaCliente" prefWidth="144.0" text="Cliente" />
+                      <TableColumn fx:id="columnaVendedor" prefWidth="121.0" text="Vendedor" />
+                        <TableColumn fx:id="columnaTotal" prefWidth="122.0" text="Total Sin Iva" />
+                        <TableColumn fx:id="columnaFecha" prefWidth="83.0" text="Fecha" />
                     </columns>
                   </TableView>
                </children>

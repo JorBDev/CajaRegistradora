@@ -31,9 +31,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
  * @author jorge
  */
 public class VentasHoyController implements Initializable {
-
-
-    Usuario usuario;
     @FXML
     private TableView<VentasHoy> tablaVentas;
     @FXML
@@ -48,9 +45,6 @@ public class VentasHoyController implements Initializable {
     private DatePicker fechaFin;
     @FXML
     private Label labelTotalDia;
-    
-    private ObservableList<VentasHoy> ventas;
-    
     @FXML
     private TableView<Detalle> tablaDetallesVenta;
     @FXML
@@ -63,12 +57,15 @@ public class VentasHoyController implements Initializable {
     private TableColumn<Detalle, Float> columnaPrecioTotal;
     @FXML
     private TableColumn<Detalle, String> columnaCedula;
-    
-    private ObservableList<Detalle> detallesVenta;
+    @FXML
+    private TableColumn<Venta, String> columnaNumero;
     @FXML
     private TableColumn<Venta, Date> columnaFecha;
     
+    private ObservableList<VentasHoy> ventas;
+    private ObservableList<Detalle> detallesVenta;
     
+    Usuario usuario;
     void setUsuario(Usuario usuario) {
         this.usuario = usuario;
     }
@@ -117,6 +114,7 @@ public class VentasHoyController implements Initializable {
     private void inicializarTabla() {
         // Tabla Ventas
         columnaCedula.setCellValueFactory(new PropertyValueFactory<>("cedula"));
+        columnaNumero.setCellValueFactory(new PropertyValueFactory<>("numeroFactura"));
         columnaCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
         columnaVendedor.setCellValueFactory(new PropertyValueFactory<>("vendedor"));
         columnaTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
@@ -139,8 +137,6 @@ public class VentasHoyController implements Initializable {
 
     @FXML
     private void fecha(ActionEvent event) {
-        float prueba = (float) 210500.33;
-        System.out.println("210500.33: "+String.format("%,.2f", prueba));
         java.sql.Date date = Date.valueOf(fecha.getValue());
         ventas = FXCollections.observableArrayList(new VentaDAO().listarVentas(date));
         tablaVentas.setItems(ventas);

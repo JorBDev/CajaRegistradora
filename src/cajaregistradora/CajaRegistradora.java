@@ -8,6 +8,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /**
@@ -21,9 +22,14 @@ public class CajaRegistradora extends Application {
         Parent root = FXMLLoader.load(getClass().getResource("/Vista/Login.fxml"));
         
         Scene scene = new Scene(root);
+        System.out.println(""+getClass().getResource("").getPath());
+        Image icon = new Image(getClass().getResourceAsStream("/imagenes/logo2.png"));
+
+        stage.getIcons().add(icon);
         
         stage.setResizable(false);
         stage.setTitle("Iniciar Sesión");
+        
         stage.setScene(scene);
         stage.show();
     }

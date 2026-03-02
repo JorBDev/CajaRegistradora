@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" fx:id="vistaNuevaVentaCliente" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.NuevaVentaController">
+<AnchorPane id="AnchorPane" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.NuevaVentaController">
    <children>
       <SplitPane dividerPositions="0.9933628318584071" orientation="VERTICAL" prefHeight="454.0" prefWidth="881.0" style="-fx-background-color: #E3E3E3;">
          <items>
@@ -45,7 +45,7 @@
                         <Font size="15.0" />
                      </font>
                   </TextField>
-                  <ImageView fx:id="btnBuscarCedulaCliente" fitHeight="36.0" fitWidth="27.0" layoutX="325.0" layoutY="166.0" onMouseClicked="#buscarCedulaCliente" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="36.0" fitWidth="27.0" layoutX="325.0" layoutY="166.0" onMouseClicked="#buscarCedulaCliente" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../imagenes/buscar.png" />
                      </image>
@@ -53,7 +53,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </ImageView>
-                  <ImageView fx:id="btnBuscarCedulaReferido" fitHeight="36.0" fitWidth="27.0" layoutX="732.0" layoutY="164.0" onMouseClicked="#buscarCedulaReferido" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="36.0" fitWidth="27.0" layoutX="732.0" layoutY="164.0" onMouseClicked="#buscarCedulaReferido" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../imagenes/buscar.png" />
                      </image>
@@ -111,7 +111,7 @@
                         <Font name="System Bold" size="21.0" />
                      </font>
                   </Label>
-                  <ImageView fx:id="btnBuscarCliente" fitHeight="36.0" fitWidth="27.0" layoutX="303.0" layoutY="49.0" onMouseClicked="#buscarCliente" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="36.0" fitWidth="27.0" layoutX="303.0" layoutY="49.0" onMouseClicked="#buscarCliente" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../imagenes/buscar.png" />
                      </image>
@@ -153,7 +153,7 @@
                         <TextField fx:id="txtDescripcion" disable="true" layoutX="212.0" layoutY="50.0" />
                         <TextField fx:id="txtCantidad" alignment="CENTER" layoutX="385.0" layoutY="50.0" onKeyPressed="#txtCantidadEnter" prefHeight="25.0" prefWidth="83.0" />
                         <TextField fx:id="txtPrecio" disable="true" layoutX="494.0" layoutY="50.0" prefWidth="149.0" />
-                        <ImageView fx:id="btnBuscarReferencia" fitHeight="36.0" fitWidth="27.0" layoutX="164.0" layoutY="49.0" onMouseClicked="#buscarReferencia" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="36.0" fitWidth="27.0" layoutX="164.0" layoutY="49.0" onMouseClicked="#buscarReferencia" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../imagenes/buscar.png" />
                            </image>
@@ -214,7 +214,7 @@
                               <Font name="System Bold" size="17.0" />
                            </font>
                         </Label>
-                        <ImageView fx:id="crearFactura" fitHeight="56.0" fitWidth="63.0" layoutX="440.0" layoutY="378.0" onMouseClicked="#crearFactura" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="56.0" fitWidth="63.0" layoutX="440.0" layoutY="378.0" onMouseClicked="#crearFactura" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../imagenes/Print.png" />
                            </image>
@@ -299,7 +299,7 @@
                               <Font name="System Bold" size="21.0" />
                            </font>
                         </Label>
-                        <ImageView fx:id="btnBuscarProducto" fitHeight="36.0" fitWidth="27.0" layoutX="412.0" layoutY="52.0" onMouseClicked="#buscarProducto" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="36.0" fitWidth="27.0" layoutX="412.0" layoutY="52.0" onMouseClicked="#buscarProducto" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../imagenes/buscar.png" />
                            </image>

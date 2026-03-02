@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.control.Alert;
 import javax.swing.JOptionPane;
 
 /**
@@ -21,7 +22,7 @@ public class ClienteDAO extends Conexion {
     public boolean registrar (Cliente c){
         PreparedStatement ps = null;
         Connection con = getConexion();
-        String sql = "insert into cliente (nombre, cedula, puntos, telefono, ciudad, direccion) values (?,?,?,?,?,?)";
+        String sql = "insert into cliente (nombre, cedula, puntos, telefono, ciudad, barrio, correo) values (?,?,?,?,?,?,?)";
         try{
             ps = con.prepareStatement(sql);
             ps.setString(1, c.getNombre());
@@ -29,10 +30,15 @@ public class ClienteDAO extends Conexion {
             ps.setFloat(3, 0);
             ps.setString(4, c.getTelefono());
             ps.setString(5, c.getCiudad());
-            ps.setString(6, c.getDireccion());
+            ps.setString(6, c.getBarrio());
+            ps.setString(7, c.getCorreo());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Cliente Agregado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Cliente Agregado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);
@@ -45,7 +51,7 @@ public class ClienteDAO extends Conexion {
     public boolean modificar (Cliente c){
         PreparedStatement ps = null;
         Connection con = getConexion();
-        String sql = "update cliente set nombre=?, cedula=?, puntos=?, telefono=?, ciudad=?, direccion=? where id=?";
+        String sql = "update cliente set nombre=?, cedula=?, puntos=?, telefono=?, ciudad=?, barrio=?, correo=? where id=?";
         try{
             ps = con.prepareStatement(sql);
             ps.setString(1, c.getNombre());
@@ -53,17 +59,46 @@ public class ClienteDAO extends Conexion {
             ps.setFloat(3, c.getPuntos());
             ps.setString(4, c.getTelefono());
             ps.setString(5, c.getCiudad());
-            ps.setString(6, c.getDireccion());
-            ps.setInt(7, c.getId());
+            ps.setString(6, c.getBarrio());
+            ps.setString(7, c.getCorreo());
+            ps.setInt(8, c.getId());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Cliente Modificado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Cliente Modificado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);
             return false;
         }
     } //------------ FIN MODIFICAR 
+    
+    // =========== METODO MODIFICAR
+    public boolean modificarPuntos (Cliente c){
+        PreparedStatement ps = null;
+        Connection con = getConexion();
+        String sql = "update cliente set puntos=? where id=?";
+        try{
+            ps = con.prepareStatement(sql);
+            ps.setFloat(1, c.getPuntos());
+            ps.setInt(2, c.getId());
+            ps.execute();
+            con.close();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Premio reclamado correctamente por "+c.getNombre());
+            alert.showAndWait();
+            return true;
+        }catch(SQLException e){
+            System.err.println(e);
+            return false;
+        }
+    } //------------ FIN MODIFICAR 
+
     
     // =========== METODO ELIMINAR
     public boolean eliminar (Cliente c){
@@ -75,7 +110,11 @@ public class ClienteDAO extends Conexion {
             ps.setInt(1, c.getId());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Cliente Eliminado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Cliente Eliminado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);
@@ -102,7 +141,8 @@ public class ClienteDAO extends Conexion {
                 c.setPuntos(Float.parseFloat(rs.getString("puntos"))); 
                 c.setTelefono(rs.getString("telefono"));
                 c.setCiudad(rs.getString("ciudad"));
-                c.setDireccion(rs.getString("direccion"));
+                c.setBarrio(rs.getString("barrio"));
+                c.setCorreo(rs.getString("correo"));
                 con.close();
                 return c;
             }
@@ -136,7 +176,8 @@ public class ClienteDAO extends Conexion {
                c.setPuntos(rs.getFloat("puntos"));
                c.setTelefono(rs.getString("telefono"));
                c.setCiudad(rs.getString("ciudad"));
-               c.setDireccion(rs.getString("direccion"));
+               c.setBarrio(rs.getString("barrio"));
+               c.setCorreo(rs.getString("correo"));
                lista.add(c);
             }
             con.close();
@@ -163,7 +204,8 @@ public class ClienteDAO extends Conexion {
                c.setPuntos(rs.getFloat("puntos"));
                c.setTelefono(rs.getString("telefono"));
                c.setCiudad(rs.getString("ciudad"));
-               c.setDireccion(rs.getString("direccion"));
+               c.setBarrio(rs.getString("barrio"));
+               c.setCorreo(rs.getString("correo"));
                Lista.add(c);
            }
        } catch (SQLException e) {

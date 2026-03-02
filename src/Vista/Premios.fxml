@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" fx:id="vistaPremios" prefHeight="454.0" prefWidth="881.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.PremiosController">
+<AnchorPane id="AnchorPane" prefHeight="454.0" prefWidth="881.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.PremiosController">
    <children>
       <GridPane prefHeight="455.0" prefWidth="881.0">
          <columnConstraints>
@@ -119,7 +119,7 @@
                         <Font size="14.0" />
                      </font>
                   </TextField>
-                  <ImageView fx:id="btnBuscar" fitHeight="37.0" fitWidth="39.0" layoutX="298.0" layoutY="202.0" onMouseClicked="#buscarCedula" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="37.0" fitWidth="39.0" layoutX="298.0" layoutY="202.0" onMouseClicked="#buscarCedula" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../imagenes/buscar.png" />
                      </image>
@@ -156,7 +156,7 @@
                               <Insets />
                            </opaqueInsets>
                         </Button>
-                        <ImageView fx:id="btnRegresar" fitHeight="79.0" fitWidth="37.0" layoutX="150.0" layoutY="371.0" onMouseClicked="#regresar" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="79.0" fitWidth="37.0" layoutX="150.0" layoutY="371.0" onMouseClicked="#regresar" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../imagenes/back.png" />
                            </image>
@@ -219,7 +219,7 @@
                               <Insets />
                            </opaqueInsets>
                         </Button>
-                        <ImageView fx:id="btnRegresarAgg" fitHeight="79.0" fitWidth="37.0" layoutX="155.0" layoutY="376.0" onMouseClicked="#regresarAdd" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="79.0" fitWidth="37.0" layoutX="155.0" layoutY="376.0" onMouseClicked="#regresarAdd" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../imagenes/back.png" />
                            </image>

@@ -14,6 +14,7 @@ public class VentasHoy {
     // Clase para las columnas que se mostraran en la interfaz Ventas Hoy. En esta clase abran columnas de 3 diferentes tablas
     
     private int id; // id venta
+    private String numeroFactura;
     private String cedula;//cedula cliente
     private String cliente;
     private String vendedor;
@@ -25,8 +26,9 @@ public class VentasHoy {
         
     }
 
-    public VentasHoy(int id, String cedula, String cliente, String vendedor, float total, Date fecha) {
+    public VentasHoy(int id, String numeroFactura,String cedula, String cliente, String vendedor, float total, Date fecha) {
         this.id = id;
+        this.numeroFactura = numeroFactura;
         this.cedula = cedula;
         this.cliente = cliente;
         this.vendedor = vendedor;
@@ -41,7 +43,14 @@ public class VentasHoy {
     public void setId(int id) {
         this.id = id;
     }
-    
+
+    public String getNumeroFactura() {
+        return numeroFactura;
+    }
+
+    public void setNumeroFactura(String numeroFactura) {
+        this.numeroFactura = numeroFactura;
+    }
 
     public String getCedula() {
         return cedula;

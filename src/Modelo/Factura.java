@@ -1,14 +1,24 @@
+/*
+Copyright [2023] The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+*/
+
 package Modelo;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Scanner;
+import javafx.scene.control.Alert;
+import org.apache.pdfbox.io.IOUtils;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -17,19 +27,21 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 
+
+
 public class Factura {
 
     // Información del proveedor
     private static final String nombreEmpresa = "Optiver Medellin";
-    private static final String nitEmpresa = "01924912";
-    private static final String direccionEmpresa = "Carrera 123 #45-67, Medellín D.C.";
-    private static final String telefonoEmpresa = "3013207669";
-    private static final String correoEmpresa = "info@miempresa.com";
+    private static final String nitEmpresa = "1047463478-5";
+    private static final String direccionEmpresa = "Cra 46 # 47-66 local 1018 centro comercial punto de la oriental";
+    private static final String telefonoEmpresa = "3218575557";
+    private static final String correoEmpresa = "Optivermedellin@gmail.com";
     private String nombreVendedor;
 
     // Información del Cliente
-    private String direccionCliente;
-    //private String CORREO_COMPRADOR = "jonathan.botero@example.com (falta)";
+    private String barrioCliente;
+    private String correoCliente;
     private String ciudadCliente;
     private String nombreCliente;
     private String dniCliente;
@@ -52,7 +64,8 @@ public class Factura {
     public Factura(Cliente cliente,String nombreVendedor, String fecha, String fechaVencimiento, 
             int numeroFactura, List<Producto> productosFactura, float iva, float total) {
         this.nombreVendedor = nombreVendedor;
-        this.direccionCliente = cliente.getDireccion() != null ? cliente.getDireccion() : "";
+        this.barrioCliente = cliente.getBarrio()!= null ? cliente.getBarrio(): "";
+        this.correoCliente = cliente.getCorreo()!= null ? cliente.getCorreo(): "";
         this.ciudadCliente = cliente.getCiudad() != null ? cliente.getCiudad(): "";
         this.nombreCliente = cliente.getNombre() != null ? cliente.getNombre(): "";
         this.dniCliente = cliente.getCedula() != null ? cliente.getCedula(): "";
@@ -74,12 +87,12 @@ public class Factura {
         this.nombreVendedor = nombreVendedor;
     }
 
-    public String getDireccionCliente() {
-        return direccionCliente;
+    public String getBarrioCliente() {
+        return barrioCliente;
     }
 
-    public void setDireccionCliente(String direccionCliente) {
-        this.direccionCliente = direccionCliente;
+    public void setBarrioCliente(String barrioCliente) {
+        this.barrioCliente = barrioCliente;
     }
 
     public String getCiudadCliente() {
@@ -166,8 +179,11 @@ public class Factura {
     // Metodos Adicionales
     
     public void crearFactura() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            
         this.totalPagar = total + iva;
         try {
+            
             // Crear documento PDF
             PDDocument document = new PDDocument();
             PDPage page = new PDPage(PDRectangle.A4);
@@ -176,16 +192,15 @@ public class Factura {
             // Definir el tamaño de la página
             float anchoPagina = page.getMediaBox().getWidth();
             float altoPagina = page.getMediaBox().getHeight();
-
-            // Cargar imágenes
-            PDImageXObject logo = PDImageXObject.createFromFile("logo.png", document);
+           
             //PDImageXObject firma = PDImageXObject.createFromFile("firma.jpg", document);
-            
+ 
             // Definir fuente
             PDType1Font font = PDType1Font.HELVETICA;
             PDType1Font fontBold = PDType1Font.HELVETICA_BOLD;
 
             // Crear objeto de contentStream
+            
             PDPageContentStream contentStream = new PDPageContentStream(document, page);
             
             // Añadir columnas para figuras
@@ -210,9 +225,23 @@ public class Factura {
             contentStream.stroke();
             
             // Escribir encabezado
-            contentStream.drawImage(logo, 30, altoPagina-80, 120, 60);
-            contentStream.setFont(fontBold, 12);
+             try {
+                // Cargar imágenes
+                //PDImageXObject logo = PDImageXObject.createFromFile("/resources/logo.png", document);
+                InputStream inputStream = getClass().getResourceAsStream("/imagenes/logo.png");
+                PDImageXObject logo = PDImageXObject.createFromByteArray(document, IOUtils.toByteArray(inputStream), "logo");
+
+                contentStream.drawImage(logo, 30, altoPagina-80, 120, 60);
+            } catch (IOException e) {
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("No encuentra el logo...");
+                alert.showAndWait();
+                e.printStackTrace();
+            }
+             
             contentStream.beginText();
+            contentStream.setFont(fontBold, 12);
             contentStream.moveTextPositionByAmount(450, 790);
             contentStream.showText("FACTURA");
             contentStream.setFont(font, 10);
@@ -233,16 +262,17 @@ public class Factura {
             contentStream.moveTextPositionByAmount(0, -10);
             contentStream.showText("Teléfono " + telefonoEmpresa);
             contentStream.moveTextPositionByAmount(0, -10);
-            contentStream.showText("Correo electrónico " + correoEmpresa);
+            contentStream.showText("Correo " + correoEmpresa);
             contentStream.moveTextPositionByAmount(0, -10);
             contentStream.showText("Vendedor " + nombreVendedor);
             contentStream.endText();
+            
             
             // Comprador
             margenIzquierdo = 30;
             margenDerecho = (anchoPagina / 2) + 30;
             margenSuperior = altoPagina - 113;
-            margenInferior = margenSuperior - 50;
+            margenInferior = margenSuperior - 65;
             
             // Añadir lineas
             contentStream.moveTo(margenIzquierdo, margenSuperior);
@@ -257,11 +287,14 @@ public class Factura {
             contentStream.moveTo(margenDerecho, margenSuperior);
             contentStream.lineTo(margenDerecho, margenInferior);
             
-            contentStream.moveTo(margenIzquierdo, (float) ((margenSuperior-margenInferior) * 0.33) + margenInferior);
-            contentStream.lineTo(margenDerecho, (float) ((margenSuperior-margenInferior) * 0.33) + margenInferior);
+            contentStream.moveTo(margenIzquierdo, (float) ((margenSuperior-margenInferior) * 0.25) + margenInferior);
+            contentStream.lineTo(margenDerecho, (float) ((margenSuperior-margenInferior) * 0.25) + margenInferior);
             
-            contentStream.moveTo(margenIzquierdo, (float) ((margenSuperior-margenInferior) * 0.66) + margenInferior);
-            contentStream.lineTo(margenDerecho, (float) ((margenSuperior-margenInferior) * 0.66) + margenInferior);
+            contentStream.moveTo(margenIzquierdo, (float) ((margenSuperior-margenInferior) * 0.5) + margenInferior);
+            contentStream.lineTo(margenDerecho, (float) ((margenSuperior-margenInferior) * 0.5) + margenInferior);
+            
+            contentStream.moveTo(margenIzquierdo, (float) ((margenSuperior-margenInferior) * 0.75) + margenInferior);
+            contentStream.lineTo(margenDerecho, (float) ((margenSuperior-margenInferior) * 0.75) + margenInferior);
             
             contentStream.stroke();
             
@@ -272,7 +305,7 @@ public class Factura {
             contentStream.addRect(margenIzquierdo, margenInferior, 58, margenSuperior - margenInferior);
             contentStream.fill();
             
-            contentStream.addRect(margenIzquierdo + 158, margenInferior, 55, (float) ((margenSuperior - margenInferior) * 0.66));
+            contentStream.addRect(margenIzquierdo + 158, margenInferior, 55, (float) ((margenSuperior - margenInferior) * 0.5));
             contentStream.fill();
 
             // Definir el color de las líneas de la tabla
@@ -284,27 +317,31 @@ public class Factura {
             contentStream.moveTextPositionByAmount(35, altoPagina - 125);
             contentStream.showText("Cliente");
             contentStream.moveTextPositionByAmount(0, -15);
+            contentStream.showText("Correo");
+            contentStream.moveTextPositionByAmount(0, -15);
             contentStream.showText("DNI");
             contentStream.moveTextPositionByAmount(158, 0);
             contentStream.showText("Teléfono");
             contentStream.moveTextPositionByAmount(-158, -15);
-            contentStream.showText("Dirección");
-            contentStream.moveTextPositionByAmount(158, -0);
             contentStream.showText("Ciudad");
+            contentStream.moveTextPositionByAmount(158, -0);
+            contentStream.showText("Barrio");
             contentStream.endText();
             
             contentStream.beginText();
             contentStream.setFont(font, 8);
             contentStream.moveTextPositionByAmount(92,  altoPagina - 125);
             contentStream.showText(nombreCliente);
+            contentStream.moveTextPositionByAmount(0, -15);
+            contentStream.showText(correoCliente);
             contentStream.moveTextPositionByAmount(0, -17);
             contentStream.showText(dniCliente);
             contentStream.moveTextPositionByAmount(155, 0);
             contentStream.showText(telefonoCliente);
             contentStream.moveTextPositionByAmount(-155, -15);
-            contentStream.showText(direccionCliente);
-            contentStream.moveTextPositionByAmount(155, 0);
             contentStream.showText(ciudadCliente);
+            contentStream.moveTextPositionByAmount(155, 0);
+            contentStream.showText(barrioCliente);
             contentStream.endText();
             
             //fecha de factura
@@ -445,14 +482,6 @@ public class Factura {
 
             // Escribir los productos
             y -= 20; // Mover hacia abajo para la primera fila de producto
-            /*String[][] productos = {
-                {"Producto 1", "2", String.format("%,d", 100000), String.format("%,d",(int)200000)},
-                {"Producto 2", "3", String.format("%,d",(int) 150000.00), String.format("%,d",(int)450000.00)},
-                {"Producto 3", "1", String.format("%,d",(int)250000.00), String.format("%,d",(int)250000.00)},
-                {"Producto 4", "2", String.format("%,d",(int)100000.00), String.format("%,d",(int)200000.00)},
-                {"Producto 5", "3", String.format("%,d",(int)150000.00), String.format("%,d",(int)450000.00)},
-                {"Producto 6", "1", String.format("%,d",(int)250000.00), String.format("%,d",(int)250000.00)},
-            };*/
             
             for(Producto p: productosFactura){
                 // Escribir la descripción
@@ -490,7 +519,7 @@ public class Factura {
             // Dibujar la tabla
             contentStream.addRect(margenIzquierdo, margenInferior, margenDerecho - margenIzquierdo, 20);
             contentStream.fill();
-
+            
             // Definir el color de las líneas de la tabla
             contentStream.setNonStrokingColor(0, 0, 0);
             
@@ -591,9 +620,10 @@ public class Factura {
 
             // Guardar documento
             contentStream.close();
+            
             try {
                 // Cargar el archivo de texto
-                File ruta = new File("archivos/ruta.txt");
+                File ruta = new File("resources/ruta.txt");                
                 Scanner scanner = new Scanner(ruta);
 
                 // Leer la primera línea (que contiene la ruta del archivo)
@@ -609,12 +639,14 @@ public class Factura {
                 // Verificar si la ruta es válida
                 Path path = Paths.get(rutaArchivo);
                 if (!Files.exists(path)) {
-                    System.err.println("La ruta especificada no existe.");
+                    alert.setTitle("Información");
+                    alert.setHeaderText(null);
+                    alert.setContentText("La ruta especificada en el archivo no existe.");
+                    alert.showAndWait();
                     return;
                 }
 
                 // Guardar documento
-                System.out.println("Factura electrónica creada correctamente.");
 
                 try (FileOutputStream archivoPDF = new FileOutputStream(rutaArchivo)) {
                     document.save(archivoPDF);
@@ -625,23 +657,16 @@ public class Factura {
                 document.close();
                 scanner.close();
             } catch (FileNotFoundException e) {
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("Ruta no econtrada");
+                alert.showAndWait();
                 e.printStackTrace();
             }
-
-            
                     
         } catch (IOException e) {
             e.printStackTrace();
         }
-        /*} catch (CertificateException e) {
-            e.printStackTrace();
-        } catch (InvalidKeyException e) {
-            e.printStackTrace();
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        } catch (SignatureException e) {
-            e.printStackTrace();
-        }*/
     }
     
     //String numFormatted = String.format("%,d", num); // 123,456,789

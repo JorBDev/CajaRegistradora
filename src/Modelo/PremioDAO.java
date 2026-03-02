@@ -7,7 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JOptionPane;
+import javafx.scene.control.Alert;
 
 
 public class PremioDAO extends Conexion{
@@ -51,7 +51,11 @@ public class PremioDAO extends Conexion{
             ps.setInt(3, p.getId());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Premio Modificado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Premio Modificado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);
@@ -69,7 +73,11 @@ public class PremioDAO extends Conexion{
             ps.setInt(1, p.getId());
             ps.execute();
             con.close();
-            JOptionPane.showMessageDialog(null, "Premio Eliminado");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Información");
+            alert.setHeaderText(null);
+            alert.setContentText("Premio Eliminado");
+            alert.showAndWait();
             return true;
         }catch(SQLException e){
             System.err.println(e);

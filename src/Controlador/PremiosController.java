@@ -17,17 +17,16 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import javax.swing.JOptionPane;
 
 /**
  * FXML Controller class
@@ -36,8 +35,6 @@ import javax.swing.JOptionPane;
  */
 public class PremiosController implements Initializable {
 
-    @FXML
-    private AnchorPane vistaPremios;
     @FXML
     private TableView<Premio> tablaPremios;
     @FXML
@@ -61,8 +58,6 @@ public class PremiosController implements Initializable {
     @FXML
     private Button btnActualizar;
     @FXML
-    private ImageView btnRegresar;
-    @FXML
     private Button btnAgregarPremio;
     @FXML
     private TextField txtPremio;
@@ -78,10 +73,6 @@ public class PremiosController implements Initializable {
     private Button btnAgregar;
     @FXML
     private TextField txtPremioReclamar;
-    @FXML
-    private ImageView btnBuscar;
-    @FXML
-    private ImageView btnRegresarAgg;
     
     private ObservableList<Premio> premios;
     private int posicionPremioEnTabla = -1;
@@ -185,7 +176,11 @@ public class PremiosController implements Initializable {
         
         if(evt.equals(btnAgregar)){
             if(txtPremioAgg.getText().isEmpty() || txtPrecioAgg.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ningun campo vacío");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("No puede haber ningun campo vacío");
+                alert.showAndWait();
                 return;
             }
             
@@ -200,7 +195,11 @@ public class PremiosController implements Initializable {
             }
         }else{
             if(txtPremio.getText().isEmpty() || txtPrecio.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ningun campo vacío");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("No puede haber ningun campo vacío");
+                alert.showAndWait();
                 return;
             }
             if(posicionPremioEnTabla == -1)return;
@@ -289,7 +288,7 @@ public class PremiosController implements Initializable {
         ClienteDAO cliente = new ClienteDAO();
         float puntosPremio = premios.get(posicionPremioEnTabla).getPrecio();
         c.setPuntos(c.getPuntos()-puntosPremio);
-        cliente.modificar(c);
+        cliente.modificarPuntos(c);
         
         limpiarFormularioInicio();
         tablaPremios.getSelectionModel().clearSelection();

@@ -122,7 +122,6 @@ public class MainController implements Initializable {
             Stage myStage = (Stage) this.btnCerrarSesion.getScene().getWindow();
             myStage.close();
             
-            
         } catch (IOException ex) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeaderText(null);
@@ -135,7 +134,6 @@ public class MainController implements Initializable {
     @FXML
     private void actionEvent(ActionEvent event) throws IOException {
         Object evt = event.getSource();
-        System.out.println(contenedor.getChildren().size());
         
         if(evt.equals(btnNuevaVenta)){ 
             if(contenedor.getChildren().size() > 1)

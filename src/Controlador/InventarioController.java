@@ -7,8 +7,6 @@ package Controlador;
 import Modelo.Producto;
 import Modelo.ProductoDAO;
 import java.net.URL;
-import java.util.ArrayList;
-import static java.util.Collections.list;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
@@ -17,18 +15,16 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.InputMethodEvent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import javax.swing.JOptionPane;
 
 /**
  * FXML Controller class
@@ -37,8 +33,6 @@ import javax.swing.JOptionPane;
  */
 public class InventarioController implements Initializable {
 
-    @FXML
-    private AnchorPane vistaInventario;
     @FXML
     private TableView<Producto> tablaProductos;
     @FXML
@@ -58,8 +52,6 @@ public class InventarioController implements Initializable {
     @FXML
     private TextField txtCantidad;
     @FXML
-    private ImageView btnBuscar;
-    @FXML
     private Button btnBuscarProducto;
     @FXML
     private Button btnAgregarProducto;
@@ -68,13 +60,9 @@ public class InventarioController implements Initializable {
     @FXML
     private TextField txtBuscar;
     @FXML
-    private ImageView btnRegresar;
-    @FXML
     private AnchorPane contenedorAgregar;
     @FXML
     private Button btnAgregar;
-    @FXML
-    private ImageView btnRegresarAgg;
     @FXML
     private Button btnEliminar;
     @FXML
@@ -90,6 +78,7 @@ public class InventarioController implements Initializable {
     
     ObservableList<Producto> productos;
     private int posicionProductoEnTabla;
+    
     
     /**
      * Initializes the controller class.
@@ -167,7 +156,6 @@ public class InventarioController implements Initializable {
     
     private void ponerDatosTextFields(Producto producto) {
         if (producto != null) {
-            System.out.println("posicionProductoEnTabla "+posicionProductoEnTabla);
             // Pongo los textFields con los datos correspondientes
             txtNombre.setText(producto.getNombre());
             txtReferencia.setText(producto.getReferencia());
@@ -195,10 +183,8 @@ public class InventarioController implements Initializable {
     private void actionEvent(ActionEvent event) {
         Object evt = event.getSource();
         if(evt.equals(btnBuscarProducto)){
-            System.out.println("Buscar Producto");
             contenedorModificar.setVisible(true);
         }else if(evt.equals(btnAgregarProducto)){
-            System.out.println("Agregar Producto");
             contenedorAgregar.setVisible(true);
         }
     }
@@ -242,7 +228,11 @@ public class InventarioController implements Initializable {
         if(evt.equals(btnAgregar)){
             if(txtNombreAgg.getText().isEmpty() || txtReferenciaAgg.getText().isEmpty() || 
                 txtPrecioAgg.getText().isEmpty() || txtCantidadAgg.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ningun campo vacío");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("No puede haber ningun campo vacío");
+                alert.showAndWait();
                 return;
             }
             
@@ -260,7 +250,11 @@ public class InventarioController implements Initializable {
         }else{
             if(txtNombre.getText().isEmpty() || txtReferencia.getText().isEmpty() || 
                     txtPrecio.getText().isEmpty() || txtCantidad.getText().isEmpty()){
-                JOptionPane.showMessageDialog(null, "No puede haber ningun campo vacío");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("No puede haber ningun campo vacío");
+                alert.showAndWait();
                 return;
             }
             if(posicionProductoEnTabla == -1)return;
@@ -284,6 +278,12 @@ public class InventarioController implements Initializable {
                 }
             }
         }
+    }
+
+    @FXML
+    private void onExportarInventario(MouseEvent event) {
+        ProductoDAO exportar = new ProductoDAO();
+        exportar.ExportarProductos();
     }
 
     

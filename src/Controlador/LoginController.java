@@ -4,10 +4,12 @@
  */
 package Controlador;
 
+import Modelo.Conexion;
 import Modelo.Usuario;
 import Modelo.UsuarioDAO;
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Connection;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -20,10 +22,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import javax.swing.JOptionPane;
 
 /**
  * FXML Controller class
@@ -42,16 +46,22 @@ public class LoginController implements Initializable {
     private CheckBox checkViewPassword;
     @FXML
     private Button btnIngresar;
-
+    @FXML
+    private HBox contenedorLogin;
+    @FXML
+    private AnchorPane contenedorError;
     
     Usuario lg = new Usuario();
     UsuarioDAO login = new UsuarioDAO();
+    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        Connection con = new Conexion().getConexion();
+        if(con == null)
+            mostrarError();
     }    
 
     @FXML
@@ -61,6 +71,17 @@ public class LoginController implements Initializable {
             iniciarSesion();
         }
     }
+    
+    private void mostrarLogin() {
+        contenedorLogin.setVisible(true);
+        contenedorError.setVisible(false);
+    }
+    
+    private void mostrarError() {
+        contenedorLogin.setVisible(false);
+        contenedorError.setVisible(true);
+    }
+    
     private void abrirVentana(String vista,Usuario usuario){
         try {
                 //Cargamos la otra ventana
@@ -70,6 +91,9 @@ public class LoginController implements Initializable {
 
                 Scene scene = new Scene(root);
                 Stage stage = new Stage();
+                
+                Image icon = new Image(getClass().getResourceAsStream("/imagenes/logo2.png"));        
+                stage.getIcons().add(icon);
                 stage.setResizable(false);
                 stage.setScene(scene);
                 stage.show();
@@ -114,9 +138,20 @@ public class LoginController implements Initializable {
             if (lg.getUsuario()!= null && lg.getPassword() != null) {
                 abrirVentana("Main", lg);
             }else{
-                JOptionPane.showMessageDialog(null, "Usuario o Contraseña incorrecta");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Información");
+                alert.setHeaderText(null);
+                alert.setContentText("Usuario o contraseña incorrecta");
+                alert.showAndWait();
             }
         }
+    }
+
+    @FXML
+    private void reintentarConexion(ActionEvent event) {
+        Connection con = new Conexion().getConexion();
+        if(con != null)
+            mostrarLogin();
     }
     
 }

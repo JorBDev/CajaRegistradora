@@ -9,114 +9,145 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #FFF;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.LoginController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.LoginController">
    <children>
-      <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="300.0">
+      <HBox fx:id="contenedorLogin" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #FFF;">
          <children>
-            <Label maxWidth="1.7976931348623157E308" prefHeight="47.0" prefWidth="299.0" textFill="#d64a2f">
-               <font>
-                  <Font name="Cooper Black" size="13.0" />
-               </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-               <padding>
-                  <Insets left="15.0" top="10.0" />
-               </padding>
-            </Label>
-            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" prefWidth="299.0" text="Iniciar Sesión">
-               <VBox.margin>
-                  <Insets bottom="20.0" top="10.0" />
-               </VBox.margin>
-               <font>
-                  <Font name="System Bold" size="29.0" />
-               </font>
-            </Label>
-            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="5.0" VBox.vgrow="ALWAYS">
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
+            <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="300.0">
                <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Usuario">
+                  <Label maxWidth="1.7976931348623157E308" prefHeight="47.0" prefWidth="299.0" textFill="#d64a2f">
                      <font>
-                        <Font name="System Bold" size="18.0" />
-                     </font>
-                  </Label>
-                  <TextField fx:id="txtUser" prefHeight="30.0" promptText="Ej. Admin">
-                     <font>
-                        <Font size="14.0" />
-                     </font></TextField>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Contraseña">
-                     <font>
-                        <Font name="System Bold" size="18.0" />
+                        <Font name="Cooper Black" size="13.0" />
                      </font>
                      <VBox.margin>
-                        <Insets top="15.0" />
+                        <Insets />
                      </VBox.margin>
+                     <padding>
+                        <Insets left="15.0" top="10.0" />
+                     </padding>
                   </Label>
-                  <StackPane>
+                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" prefWidth="299.0" text="Iniciar Sesión">
+                     <VBox.margin>
+                        <Insets bottom="20.0" top="10.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="System Bold" size="29.0" />
+                     </font>
+                  </Label>
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
                      <children>
-                        <PasswordField fx:id="txtPassword" onKeyPressed="#passwordEnter" prefHeight="30.0" promptText="Ej. 123">
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Usuario">
                            <font>
-                              <Font size="14.0" />
+                              <Font name="System Bold" size="18.0" />
                            </font>
-                        </PasswordField>
-                        <TextField fx:id="txtPasswordMask" prefHeight="30.0" promptText="Ej. 123" visible="false">
+                        </Label>
+                        <TextField fx:id="txtUser" prefHeight="30.0" promptText="Ej. Admin">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </TextField>
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Contraseña">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="15.0" />
+                           </VBox.margin>
+                        </Label>
+                        <StackPane>
+                           <children>
+                              <PasswordField fx:id="txtPassword" onKeyPressed="#passwordEnter" prefHeight="30.0" promptText="Ej. 123">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </PasswordField>
+                              <TextField fx:id="txtPasswordMask" prefHeight="30.0" promptText="Ej. 123" visible="false">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </StackPane>
+                        <CheckBox fx:id="checkViewPassword" disable="true" mnemonicParsing="false" text="Ver Contraseña" textFill="WHITE" visible="false">
+                           <opaqueInsets>
+                              <Insets right="10.0" top="10.0" />
+                           </opaqueInsets>
+                           <VBox.margin>
+                              <Insets top="5.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </CheckBox>
+                        <Button fx:id="btnIngresar" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actionEvent" style="-fx-background-color: #29AAE1; -fx-border-radius: 5px;" text="Ingresar">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                        </Button>
                      </children>
-                  </StackPane>
-                  <CheckBox fx:id="checkViewPassword" disable="true" mnemonicParsing="false" text="Ver Contraseña" textFill="WHITE" visible="false">
-                     <opaqueInsets>
-                        <Insets right="10.0" top="10.0" />
-                     </opaqueInsets>
-                     <VBox.margin>
-                        <Insets top="5.0" />
-                     </VBox.margin>
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </CheckBox>
-                  <Button fx:id="btnIngresar" alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actionEvent" style="-fx-background-color: #29AAE1; -fx-border-radius: 5px;" text="Ingresar">
-                     <cursor>
-                        <Cursor fx:constant="HAND" />
-                     </cursor>
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                     <font>
-                        <Font name="System Bold" size="15.0" />
-                     </font>
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                  </Button>
+                     <padding>
+                        <Insets left="30.0" right="30.0" />
+                     </padding>
+                  </VBox>
                </children>
-               <padding>
-                  <Insets left="30.0" right="30.0" />
-               </padding>
             </VBox>
+            <Pane prefHeight="400.0" prefWidth="302.0">
+               <children>
+                  <ImageView fitHeight="301.0" fitWidth="276.0" layoutX="13.0" layoutY="62.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/logo2.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </Pane>
          </children>
-      </VBox>
-      <Pane prefHeight="400.0" prefWidth="302.0">
+      </HBox>
+      <AnchorPane fx:id="contenedorError" layoutX="-4.0" layoutY="-2.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="614.0" visible="false">
          <children>
-            <ImageView fitHeight="301.0" fitWidth="276.0" layoutX="13.0" layoutY="62.0" pickOnBounds="true" preserveRatio="true">
+            <Label layoutX="99.0" layoutY="22.0" prefHeight="47.0" prefWidth="404.0" text="Error al Establecer la Conexión con la Base de Datos" textAlignment="CENTER" underline="true" wrapText="true">
+               <font>
+                  <Font name="Cooper Black" size="18.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="311.0" fitWidth="483.0" layoutX="145.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../imagenes/logo%20(2).png" />
+                  <Image url="@../imagenes/noConnection.gif" />
                </image>
             </ImageView>
+            <Button alignment="CENTER" contentDisplay="RIGHT" graphicTextGap="50.0" layoutX="254.0" layoutY="342.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#reintentarConexion" style="-fx-background-color: #29AAE1; -fx-border-radius: 7px;" text="Reintentar">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+            </Button>
          </children>
-         <HBox.margin>
-            <Insets />
-         </HBox.margin>
-      </Pane>
+      </AnchorPane>
    </children>
-</HBox>
+</AnchorPane>
